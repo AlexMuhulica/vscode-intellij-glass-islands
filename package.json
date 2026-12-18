@@ -38,11 +38,6 @@
     "vscode": "^1.96.0"
   },
   "main": "./dist/extension.js",
-  "activationEvents": [
-    "onCommand:intellijGlassIslands.applySetup",
-    "onCommand:intellijGlassIslands.tuneTransparency",
-    "onCommand:intellijGlassIslands.resetSetup"
-  ],
   "contributes": {
     "themes": [
       {

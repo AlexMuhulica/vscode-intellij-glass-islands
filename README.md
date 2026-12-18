@@ -2,6 +2,8 @@
 
 An IntelliJ-inspired **rounded Islands UI**, **macOS Liquid Glass vibrancy**, **clean Explorer hierarchy**, and **JetBrains VCS Git color logic** — packaged as a lightweight, open-source VS Code extension with automatic **Dark & Light Mode** support.
 
+![IntelliJ Glass Islands — macOS Dark Mode Demo](assets/demo-dark.png)
+
 > Designed to bridge the polish of JetBrains New UI & macOS vibrancy with the speed and ecosystem of Visual Studio Code.
 
 ---
