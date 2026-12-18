@@ -1,0 +1,11 @@
+.vscode/
+.github/
+src/
+test/
+node_modules/
+tsconfig.json
+*.vsix
+dist/*.test.js
+dist/*.map
+.gitignore
+.DS_Store
