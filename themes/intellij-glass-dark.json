@@ -195,22 +195,22 @@
     {
       "name": "Comments",
       "scope": ["comment", "punctuation.definition.comment"],
-      "settings": { "foreground": "#6c7689", "fontStyle": "italic" }
+      "settings": { "foreground": "#7f848e", "fontStyle": "italic" }
     },
     {
       "name": "Keywords & Storage",
       "scope": ["keyword", "storage.type", "storage.modifier"],
-      "settings": { "foreground": "#c678dd" }
+      "settings": { "foreground": "#d55fde" }
     },
     {
       "name": "Operators & Punctuation",
       "scope": ["keyword.operator", "punctuation.separator", "punctuation.accessor"],
-      "settings": { "foreground": "#56b6c2" }
+      "settings": { "foreground": "#2bbac5" }
     },
     {
       "name": "Strings",
       "scope": ["string", "string.quoted"],
-      "settings": { "foreground": "#98c379" }
+      "settings": { "foreground": "#89ca78" }
     },
     {
       "name": "Numbers & Constants",
@@ -230,7 +230,7 @@
     {
       "name": "Variables & Properties",
       "scope": ["variable", "variable.other.property", "meta.object-literal.key"],
-      "settings": { "foreground": "#e06c75" }
+      "settings": { "foreground": "#ef596f" }
     },
     {
       "name": "Parameters",
@@ -240,7 +240,7 @@
     {
       "name": "HTML/XML Tags",
       "scope": ["entity.name.tag"],
-      "settings": { "foreground": "#e06c75" }
+      "settings": { "foreground": "#ef596f" }
     },
     {
       "name": "HTML/CSS Attributes",
@@ -265,22 +265,22 @@
     {
       "name": "Markdown Italic",
       "scope": ["markup.italic"],
-      "settings": { "foreground": "#c678dd", "fontStyle": "italic" }
+      "settings": { "foreground": "#d55fde", "fontStyle": "italic" }
     },
     {
       "name": "Markdown Inline Code",
       "scope": ["markup.inline.raw", "markup.fenced_code.block"],
-      "settings": { "foreground": "#98c379" }
+      "settings": { "foreground": "#89ca78" }
     },
     {
       "name": "Markdown Links",
       "scope": ["markup.underline.link", "string.other.link.title"],
-      "settings": { "foreground": "#56b6c2" }
+      "settings": { "foreground": "#2bbac5" }
     },
     {
       "name": "LaTeX Commands",
       "scope": ["support.function.general.tex", "support.function.section.latex", "support.function.be.latex"],
-      "settings": { "foreground": "#c678dd" }
+      "settings": { "foreground": "#d55fde" }
     },
     {
       "name": "LaTeX Arguments",

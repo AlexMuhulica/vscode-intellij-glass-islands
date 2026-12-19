@@ -54,10 +54,10 @@ export const TRANSPARENCY_PRESETS: Record<TransparencyPresetId, TransparencyPres
       darkSidebarStickyAlpha: 0.65,
       darkEditorStickyAlpha: 0.80,
       lightShellAlpha: 0,
-      lightPanelAlpha: 0.48,
-      lightEditorAlpha: 0.72,
-      lightSidebarStickyAlpha: 0.78,
-      lightEditorStickyAlpha: 0.88
+      lightPanelAlpha: 0.36,
+      lightEditorAlpha: 0.52,
+      lightSidebarStickyAlpha: 0.64,
+      lightEditorStickyAlpha: 0.78
     },
     win32: {
       darkShellAlpha: 0.78,
@@ -83,10 +83,10 @@ export const TRANSPARENCY_PRESETS: Record<TransparencyPresetId, TransparencyPres
       darkSidebarStickyAlpha: 0.45,
       darkEditorStickyAlpha: 0.58,
       lightShellAlpha: 0,
-      lightPanelAlpha: 0.35,
-      lightEditorAlpha: 0.56,
-      lightSidebarStickyAlpha: 0.62,
-      lightEditorStickyAlpha: 0.76
+      lightPanelAlpha: 0.22,
+      lightEditorAlpha: 0.34,
+      lightSidebarStickyAlpha: 0.48,
+      lightEditorStickyAlpha: 0.62
     },
     win32: {
       darkShellAlpha: 0.62,
@@ -112,10 +112,10 @@ export const TRANSPARENCY_PRESETS: Record<TransparencyPresetId, TransparencyPres
       darkSidebarStickyAlpha: 0.35,
       darkEditorStickyAlpha: 0.48,
       lightShellAlpha: 0,
-      lightPanelAlpha: 0.22,
-      lightEditorAlpha: 0.40,
-      lightSidebarStickyAlpha: 0.50,
-      lightEditorStickyAlpha: 0.66
+      lightPanelAlpha: 0.12,
+      lightEditorAlpha: 0.20,
+      lightSidebarStickyAlpha: 0.38,
+      lightEditorStickyAlpha: 0.50
     },
     win32: {
       darkShellAlpha: 0.42,
@@ -251,6 +251,13 @@ export function buildSettingsForMode(
     'window.autoDetectColorScheme': true,
     'workbench.preferredDarkColorTheme': DARK_THEME_ID,
     'workbench.preferredLightColorTheme': LIGHT_THEME_ID,
+    'git.enableSmartCommit': true,
+    'git.smartCommitChanges': 'tracked',
+    'git.untrackedChanges': 'separate',
+    'editor.mouseMiddleClickAction': 'ctrlLeftClick',
+    'editor.fontFamily': "'JetBrains Mono', Menlo, Monaco, 'Courier New', monospace",
+    'editor.fontLigatures': true,
+    'editor.lineHeight': 1.6,
     'workbench.tree.indent': 18,
     'workbench.tree.renderIndentGuides': 'always',
     'workbench.tree.enableStickyScroll': true,
@@ -280,6 +287,13 @@ export const MANAGED_SETTING_KEYS: readonly string[] = [
   'window.autoDetectColorScheme',
   'workbench.preferredDarkColorTheme',
   'workbench.preferredLightColorTheme',
+  'git.enableSmartCommit',
+  'git.smartCommitChanges',
+  'git.untrackedChanges',
+  'editor.mouseMiddleClickAction',
+  'editor.fontFamily',
+  'editor.fontLigatures',
+  'editor.lineHeight',
   'workbench.iconTheme',
   'workbench.tree.indent',
   'workbench.tree.renderIndentGuides',

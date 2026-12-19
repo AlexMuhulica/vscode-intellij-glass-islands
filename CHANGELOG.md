@@ -2,6 +2,24 @@
 
 All notable changes to **IntelliJ Glass Islands** will be documented in this file.
 
+## [0.3.1] - 2026-12-19
+
+### Added
+- **IntelliJ-style Compact Usages Popup:** Clicking `Show usages` (or pressing `Option+Cmd+F7` / `Ctrl+Alt+F7`) now opens a compact frosted-glass popup with file icons, relative path + line number, code preview, and instant search filtering (plus a button to open VS Code Peek References).
+- **Smart Single-Usage Jump:** When a symbol has only 1 usage, jumps directly to it and displays a temporary inline `"It's the only usage in Project Files"` badge; with multiple usages, stays calmly at the declaration until you select a target.
+- **Middle-Click Go to Definition:** Enables VS Code's native `editor.mouseMiddleClickAction: "ctrlLeftClick"` so middle-clicking calls jumps to definitions and middle-clicking declarations opens usages.
+- **IntelliJ-style Git Smart Commit:** Configures `git.enableSmartCommit: true`, `git.smartCommitChanges: "tracked"`, and `git.untrackedChanges: "separate"` so tracked changes commit cleanly without manual staging while untracked files stay separated.
+- **JetBrains Mono Editor Typography:** Configures `'JetBrains Mono'` fallback stack with ligatures (`editor.fontLigatures: true`) and `1.6` line height.
+- Added Light Mode demo screenshot (`assets/demo-light.png`) to README.
+
+### Changed
+- Switched default `intellijGlassIslands.showUsages.mode` to `"codelens"` for effortless single-click access (while keeping `"inline"` with lazy hover usages popup and `"off"` available).
+- Upgraded `IntelliJ Glass Islands Dark` syntax palette to richer **Vivid** tones (`#ef596f`, `#89ca78`, `#d55fde`, `#2bbac5`).
+- Tuned macOS Light Mode glass presets to be airier and more translucent (`0.34` editor / `0.22` panel in Balanced mode).
+
+### Fixed
+- Added `"types": ["node"]` to `tsconfig.json` for full TypeScript 6.0 compatibility (0 diagnostics in VS Code 1.151+).
+
 ## [0.3.0] - 2026-12-19
 
 ### Added

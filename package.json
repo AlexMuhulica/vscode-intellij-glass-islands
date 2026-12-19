@@ -2,7 +2,7 @@
   "name": "intellij-glass-islands",
   "displayName": "IntelliJ Glass Islands",
   "description": "IntelliJ-inspired rounded Islands layout, Git VCS colors, Explorer hierarchy guides, and OS glass backdrop (macOS Vibrancy & Windows 11 Acrylic) for VS Code (Dark & Light).",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "AlexanderMuhulica",
   "license": "MIT",
   "icon": "assets/icon.png",
@@ -71,6 +71,19 @@
         "command": "intellijGlassIslands.resetSetup",
         "title": "Restore Previous Settings",
         "category": "IntelliJ Glass Islands"
+      },
+      {
+        "command": "intellijGlassIslands.showUsages",
+        "title": "Show Usages (IntelliJ Popup)",
+        "category": "IntelliJ Glass Islands"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "intellijGlassIslands.showUsages",
+        "key": "ctrl+alt+f7",
+        "mac": "alt+cmd+f7",
+        "when": "editorTextFocus"
       }
     ],
     "configuration": {
@@ -79,16 +92,16 @@
         "intellijGlassIslands.showUsages.mode": {
           "type": "string",
           "enum": [
-            "inline",
             "codelens",
+            "inline",
             "off"
           ],
           "enumDescriptions": [
-            "Show \"Show usages\" inline next to functions, methods, classes, and interfaces (IntelliJ style; Cmd/Ctrl+Click to open).",
-            "Show \"Show usages\" as a clickable CodeLens directly above functions and classes (single click).",
+            "Show \"Show usages\" as a single-click CodeLens directly above functions, methods, classes, and interfaces.",
+            "Show \"Show usages\" inline next to declarations (hover for popup, Cmd/Ctrl+Click for filterable list).",
             "Disable \"Show usages\" hints."
           ],
-          "default": "inline",
+          "default": "codelens",
           "description": "Controls how IntelliJ-style \"Show usages\" hints are displayed for functions, methods, classes, and interfaces."
         }
       }

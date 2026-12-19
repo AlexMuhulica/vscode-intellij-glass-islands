@@ -17,6 +17,15 @@ describe('IntelliJ Glass Islands presets', () => {
     assert.equal(settings['window.autoDetectColorScheme'], true);
     assert.equal(settings['workbench.preferredDarkColorTheme'], DARK_THEME_ID);
     assert.equal(settings['workbench.preferredLightColorTheme'], LIGHT_THEME_ID);
+    assert.equal(settings['git.enableSmartCommit'], true);
+    assert.equal(settings['git.smartCommitChanges'], 'tracked');
+    assert.equal(settings['git.untrackedChanges'], 'separate');
+    assert.equal(settings['editor.mouseMiddleClickAction'], 'ctrlLeftClick');
+    assert.equal(settings['editor.fontLigatures'], true);
+    assert.equal(
+      settings['editor.fontFamily'],
+      "'JetBrains Mono', Menlo, Monaco, 'Courier New', monospace"
+    );
     assert.equal(settings['workbench.tree.indent'], 18);
     assert.equal(settings['workbench.experimental.modernUI'], true);
     assert.equal(settings['workbench.shadows'], false);
