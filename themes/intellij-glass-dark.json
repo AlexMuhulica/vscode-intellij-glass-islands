@@ -70,7 +70,7 @@
     "list.focusBackground": "#323a49",
     "list.focusForeground": "#ffffff",
     "list.highlightForeground": "#79b8ff",
-    "list.warningForeground": "#e68a2e",
+    "list.warningForeground": "#e5c07b",
     "list.errorForeground": "#e68a2e",
 
     "editor.background": "#1c2028",

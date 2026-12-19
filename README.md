@@ -20,7 +20,7 @@ An IntelliJ-inspired **rounded Islands UI**, **macOS Liquid Glass vibrancy**, **
   - **Modified / Renamed (`M`, `R`)** → Blue
   - **Deleted (`D`)** → Muted Grey
   - **Conflicting (`C`)** → Bright Red
-  - **Errors / Warnings in Explorer** → Unified Orange *(cleanly separated from red untracked files)*
+  - **Errors / Warnings in Explorer** → Orange / Amber *(cleanly separated from red untracked files)*
 - **Cleaner Explorer Hierarchy:**
   - `18px` tree indentation (up from VS Code's cramped `8px` default)
   - Always-visible, balanced vertical indent guides
