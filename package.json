@@ -2,7 +2,7 @@
   "name": "intellij-glass-islands",
   "displayName": "IntelliJ Glass Islands",
   "description": "IntelliJ-inspired rounded Islands layout, Git VCS colors, Explorer hierarchy guides, and OS glass backdrop (macOS Vibrancy & Windows 11 Acrylic) for VS Code (Dark & Light).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "publisher": "AlexanderMuhulica",
   "license": "MIT",
   "icon": "assets/icon.png",
@@ -38,6 +38,9 @@
     "vscode": "^1.96.0"
   },
   "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "contributes": {
     "themes": [
       {
@@ -69,13 +72,33 @@
         "title": "Restore Previous Settings",
         "category": "IntelliJ Glass Islands"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "IntelliJ Glass Islands",
+      "properties": {
+        "intellijGlassIslands.showUsages.mode": {
+          "type": "string",
+          "enum": [
+            "inline",
+            "codelens",
+            "off"
+          ],
+          "enumDescriptions": [
+            "Show \"Show usages\" inline next to functions, methods, classes, and interfaces (IntelliJ style; Cmd/Ctrl+Click to open).",
+            "Show \"Show usages\" as a clickable CodeLens directly above functions and classes (single click).",
+            "Disable \"Show usages\" hints."
+          ],
+          "default": "inline",
+          "description": "Controls how IntelliJ-style \"Show usages\" hints are displayed for functions, methods, classes, and interfaces."
+        }
+      }
+    }
   },
   "scripts": {
     "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
     "build:prod": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
     "typecheck": "tsc --noEmit",
-    "test": "esbuild test/presets.test.ts --bundle --outfile=dist/presets.test.js --format=cjs --platform=node && node --test dist/presets.test.js",
+    "test": "esbuild test/presets.test.ts test/usages.test.ts --bundle --outdir=dist/test --format=cjs --platform=node && node --test dist/test/*.test.js",
     "vscode:prepublish": "npm run typecheck && npm run test && npm run build:prod",
     "package": "npx @vscode/vsce package"
   },

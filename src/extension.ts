@@ -9,6 +9,7 @@ import {
   buildGlassStylesheet,
   buildSettingsForMode
 } from './presets';
+import { registerShowUsagesFeature } from './usages';
 
 const BACKUP_STATE_KEY = 'intellijGlassIslands.settingsBackup';
 
@@ -253,6 +254,7 @@ export function activate(context: vscode.ExtensionContext): void {
       runResetSetup(context)
     )
   );
+  registerShowUsagesFeature(context);
 }
 
 export function deactivate(): void {

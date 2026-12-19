@@ -2,6 +2,16 @@
 
 All notable changes to **IntelliJ Glass Islands** will be documented in this file.
 
+## [0.3.0] - 2026-12-19
+
+### Added
+- **IntelliJ-style `Show usages` Hints:** Displays a clean inline `Show usages` hint next to functions, methods, classes, and interfaces across all programming languages (TypeScript, Python, Java, C++, Go, Rust, etc.).
+- Configurable via `intellijGlassIslands.showUsages.mode`:
+  - `"inline"` (default): Inlay hint right next to the declaration (`Cmd+Click` / `Ctrl+Click` to open Peek References).
+  - `"codelens"`: Single-click CodeLens directly above declarations.
+  - `"off"`: Disable `Show usages` hints.
+- Styled `editorInlayHint.background` transparently in both Dark & Light themes for a clean, pill-free IntelliJ look.
+
 ## [0.2.1] - 2026-12-19
 
 ### Changed

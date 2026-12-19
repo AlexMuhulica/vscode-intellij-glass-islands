@@ -26,6 +26,9 @@ An IntelliJ-inspired **rounded Islands UI**, **macOS Liquid Glass vibrancy**, **
   - Always-visible, balanced vertical indent guides
   - Explorer Sticky Scroll enabled
   - Top Activity Bar so the Explorer island gets four clean rounded corners
+- **IntelliJ-style `Show usages` Hints:**
+  - Displays a clean, subtle `Show usages` hint right next to functions, methods, classes, and interfaces in any language with a language server (TypeScript, JavaScript, Python, Java, C++, Go, Rust, etc.).
+  - Supports `"inline"` mode (default, next to the line — `Cmd+Click` / `Ctrl+Click` opens Peek References), `"codelens"` mode (above the line — single click), or `"off"` via `intellijGlassIslands.showUsages.mode`.
 - **Two Setup Modes (Works Everywhere):**
   - **Full Glass + Islands:** Native Modern UI Islands (`5px` spacing), `12px` card corner radius, OS-native glass backdrop (**macOS `under-window` Vibrancy** and **Windows 11 `acrylic` backdrop**), and tunable translucent surfaces via [Custom UI Style](https://marketplace.visualstudio.com/items?itemName=subframe7536.custom-ui-style).
   - **Native Islands Only:** Zero binary patching — works out of the box on macOS, Windows, Linux, and locked-down corporate machines.
