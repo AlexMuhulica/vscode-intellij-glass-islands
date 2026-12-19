@@ -2,7 +2,7 @@
   "name": "intellij-glass-islands",
   "displayName": "IntelliJ Glass Islands",
   "description": "IntelliJ-inspired rounded Islands layout, Git VCS colors, Explorer hierarchy guides, and OS glass backdrop (macOS Vibrancy & Windows 11 Acrylic) for VS Code (Dark & Light).",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "AlexanderMuhulica",
   "license": "MIT",
   "icon": "assets/icon.png",

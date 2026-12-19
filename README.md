@@ -14,12 +14,13 @@ An IntelliJ-inspired **rounded Islands UI**, **macOS Liquid Glass vibrancy**, **
   - `IntelliJ Glass Islands Dark` — One-Dark-inspired syntax palette with low-glare rounded island surfaces.
   - `IntelliJ Glass Islands Light` — Clean high-legibility light theme designed for macOS light vibrancy.
   - Automatically follows your OS Dark/Light appearance (`window.autoDetectColorScheme`).
-- **IntelliJ VCS Git File Colors:**
-  - **Untracked (`U`)** → Red
+- **IntelliJ VCS Git File Colors (No Clash with Diagnostics):**
+  - **Untracked (`U`)** → Red *(exclusively reserved for Git untracked files)*
   - **Added / Staged (`A`)** → Green
   - **Modified / Renamed (`M`, `R`)** → Blue
   - **Deleted (`D`)** → Muted Grey
   - **Conflicting (`C`)** → Bright Red
+  - **Errors / Warnings in Explorer** → Orange / Amber *(cleanly separated from red untracked files)*
 - **Cleaner Explorer Hierarchy:**
   - `18px` tree indentation (up from VS Code's cramped `8px` default)
   - Always-visible, balanced vertical indent guides

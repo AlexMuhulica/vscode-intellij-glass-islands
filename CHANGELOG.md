@@ -2,6 +2,11 @@
 
 All notable changes to **IntelliJ Glass Islands** will be documented in this file.
 
+## [0.2.1] - 2026-12-19
+
+### Changed
+- **Explorer Problem Colors:** Changed `list.errorForeground` to distinct orange (`#e68a2e` Dark / `#d46211` Light) alongside amber warnings (`#e5c07b` / `#c27803`) so red in the Explorer is exclusively reserved for **Git Untracked** files.
+
 ## [0.2.0] - 2026-12-19
 
 ### Fixed
