@@ -1,11 +1,14 @@
 export type SetupMode = 'full-glass' | 'native-islands';
 export type TransparencyPresetId = 'subtle' | 'balanced' | 'ultra';
+export type SupportedPlatform = 'darwin' | 'win32' | 'other';
 
 export interface TransparencyLevels {
+  darkShellAlpha: number;
   darkPanelAlpha: number;
   darkEditorAlpha: number;
   darkSidebarStickyAlpha: number;
   darkEditorStickyAlpha: number;
+  lightShellAlpha: number;
   lightPanelAlpha: number;
   lightEditorAlpha: number;
   lightSidebarStickyAlpha: number;
@@ -16,7 +19,8 @@ export interface TransparencyPreset {
   id: TransparencyPresetId;
   label: string;
   description: string;
-  levels: TransparencyLevels;
+  darwin: TransparencyLevels;
+  win32: TransparencyLevels;
 }
 
 export const DARK_THEME_ID = 'IntelliJ Glass Islands Dark';
@@ -28,59 +32,119 @@ export const COMPANION_EXTENSIONS = {
   markdownGithubStyles: 'bierner.markdown-preview-github-styles'
 } as const;
 
+export function normalizePlatform(platform: string = process.platform): SupportedPlatform {
+  if (platform === 'darwin') {
+    return 'darwin';
+  }
+  if (platform === 'win32') {
+    return 'win32';
+  }
+  return 'other';
+}
+
 export const TRANSPARENCY_PRESETS: Record<TransparencyPresetId, TransparencyPreset> = {
   subtle: {
     id: 'subtle',
     label: 'Subtle Glass',
-    description: 'Higher contrast cards with gentle macOS vibrancy',
-    levels: {
+    description: 'Higher contrast cards with gentle OS glass backdrop',
+    darwin: {
+      darkShellAlpha: 0,
       darkPanelAlpha: 0.36,
       darkEditorAlpha: 0.56,
       darkSidebarStickyAlpha: 0.65,
       darkEditorStickyAlpha: 0.80,
+      lightShellAlpha: 0,
       lightPanelAlpha: 0.48,
       lightEditorAlpha: 0.72,
       lightSidebarStickyAlpha: 0.78,
       lightEditorStickyAlpha: 0.88
+    },
+    win32: {
+      darkShellAlpha: 0.78,
+      darkPanelAlpha: 0.55,
+      darkEditorAlpha: 0.72,
+      darkSidebarStickyAlpha: 0.88,
+      darkEditorStickyAlpha: 0.92,
+      lightShellAlpha: 0.80,
+      lightPanelAlpha: 0.65,
+      lightEditorAlpha: 0.78,
+      lightSidebarStickyAlpha: 0.90,
+      lightEditorStickyAlpha: 0.94
     }
   },
   balanced: {
     id: 'balanced',
     label: 'Balanced Glass (Default)',
-    description: 'Seamless macOS Liquid Glass sidebar with crisp readable editor card',
-    levels: {
+    description: 'Seamless frosted sidebar with crisp readable editor card',
+    darwin: {
+      darkShellAlpha: 0,
       darkPanelAlpha: 0.18,
       darkEditorAlpha: 0.28,
       darkSidebarStickyAlpha: 0.45,
       darkEditorStickyAlpha: 0.58,
+      lightShellAlpha: 0,
       lightPanelAlpha: 0.35,
       lightEditorAlpha: 0.56,
       lightSidebarStickyAlpha: 0.62,
       lightEditorStickyAlpha: 0.76
+    },
+    win32: {
+      darkShellAlpha: 0.62,
+      darkPanelAlpha: 0.45,
+      darkEditorAlpha: 0.60,
+      darkSidebarStickyAlpha: 0.80,
+      darkEditorStickyAlpha: 0.88,
+      lightShellAlpha: 0.65,
+      lightPanelAlpha: 0.52,
+      lightEditorAlpha: 0.68,
+      lightSidebarStickyAlpha: 0.82,
+      lightEditorStickyAlpha: 0.88
     }
   },
   ultra: {
     id: 'ultra',
     label: 'Ultra Glass',
-    description: 'Maximum macOS vibrancy across all surfaces',
-    levels: {
+    description: 'Maximum OS glass vibrancy across all surfaces',
+    darwin: {
+      darkShellAlpha: 0,
       darkPanelAlpha: 0.10,
       darkEditorAlpha: 0.18,
       darkSidebarStickyAlpha: 0.35,
       darkEditorStickyAlpha: 0.48,
+      lightShellAlpha: 0,
       lightPanelAlpha: 0.22,
       lightEditorAlpha: 0.40,
       lightSidebarStickyAlpha: 0.50,
       lightEditorStickyAlpha: 0.66
+    },
+    win32: {
+      darkShellAlpha: 0.42,
+      darkPanelAlpha: 0.32,
+      darkEditorAlpha: 0.48,
+      darkSidebarStickyAlpha: 0.68,
+      darkEditorStickyAlpha: 0.78,
+      lightShellAlpha: 0.48,
+      lightPanelAlpha: 0.38,
+      lightEditorAlpha: 0.54,
+      lightSidebarStickyAlpha: 0.72,
+      lightEditorStickyAlpha: 0.80
     }
   }
 };
 
+function shellBackground(rgb: string, alpha: number): string {
+  return alpha <= 0 ? 'transparent !important' : `rgba(${rgb}, ${alpha}) !important`;
+}
+
 export function buildGlassStylesheet(
   presetId: TransparencyPresetId = 'balanced',
-  cornerRadiusPx = 12
+  cornerRadiusPx = 12,
+  platform: string = process.platform
 ): Record<string, Record<string, string>> {
-  const { levels } = TRANSPARENCY_PRESETS[presetId];
+  const normalized = normalizePlatform(platform);
+  const preset = TRANSPARENCY_PRESETS[presetId];
+  // macOS relies on native under-window vibrancy; Windows/other use frosted alpha tints.
+  const levels = normalized === 'darwin' ? preset.darwin : preset.win32;
   const radius = `${cornerRadiusPx}px !important`;
 
   return {
@@ -100,7 +164,7 @@ export function buildGlassStylesheet(
       'background-color': 'transparent !important'
     },
     '.monaco-workbench.vs-dark.floating-panels': {
-      'background-color': 'transparent !important'
+      'background-color': shellBackground('18, 21, 28', levels.darkShellAlpha)
     },
     '.monaco-workbench.vs-dark.floating-panels .part.sidebar, .monaco-workbench.vs-dark.floating-panels .part.auxiliarybar': {
       'background-color': 'transparent !important',
@@ -119,7 +183,7 @@ export function buildGlassStylesheet(
       'background-color': `rgba(22, 26, 33, ${levels.darkEditorStickyAlpha}) !important`
     },
     '.monaco-workbench.vs.floating-panels': {
-      'background-color': 'transparent !important'
+      'background-color': shellBackground('242, 244, 248', levels.lightShellAlpha)
     },
     '.monaco-workbench.vs.floating-panels .part.sidebar, .monaco-workbench.vs.floating-panels .part.auxiliarybar': {
       'background-color': 'transparent !important',
@@ -149,20 +213,40 @@ export function buildGlassStylesheet(
   };
 }
 
-export function buildElectronVibrancyConfig(): Record<string, unknown> {
-  return {
-    transparent: true,
-    backgroundColor: '#00000000',
-    vibrancy: 'under-window',
-    visualEffectState: 'active'
-  };
+export function buildElectronVibrancyConfig(
+  platform: string = process.platform
+): Record<string, unknown> {
+  const normalized = normalizePlatform(platform);
+
+  if (normalized === 'darwin') {
+    return {
+      transparent: true,
+      backgroundColor: '#00000000',
+      vibrancy: 'under-window',
+      visualEffectState: 'active'
+    };
+  }
+
+  if (normalized === 'win32') {
+    // Windows 11 native Acrylic backdrop. Deliberately omits `transparent: true`
+    // because combining it with `backgroundMaterial` disables DWM blur and leaves
+    // a completely clear see-through window.
+    return {
+      backgroundColor: '#00000000',
+      backgroundMaterial: 'acrylic'
+    };
+  }
+
+  return {};
 }
 
 export function buildSettingsForMode(
   mode: SetupMode,
   presetId: TransparencyPresetId = 'balanced',
-  options: { useJetbrainsIcons?: boolean } = {}
+  options: { useJetbrainsIcons?: boolean; platform?: string } = {}
 ): Record<string, unknown> {
+  const platform = options.platform ?? process.platform;
+
   const baseSettings: Record<string, unknown> = {
     'window.autoDetectColorScheme': true,
     'workbench.preferredDarkColorTheme': DARK_THEME_ID,
@@ -185,8 +269,8 @@ export function buildSettingsForMode(
   }
 
   if (mode === 'full-glass') {
-    baseSettings['custom-ui-style.electron'] = buildElectronVibrancyConfig();
-    baseSettings['custom-ui-style.stylesheet'] = buildGlassStylesheet(presetId);
+    baseSettings['custom-ui-style.electron'] = buildElectronVibrancyConfig(platform);
+    baseSettings['custom-ui-style.stylesheet'] = buildGlassStylesheet(presetId, 12, platform);
   }
 
   return baseSettings;

@@ -5,6 +5,7 @@ import {
   SetupMode,
   TRANSPARENCY_PRESETS,
   TransparencyPresetId,
+  buildElectronVibrancyConfig,
   buildGlassStylesheet,
   buildSettingsForMode
 } from './presets';
@@ -48,7 +49,7 @@ async function offerCompanionExtensions(mode: SetupMode): Promise<void> {
   if (mode === 'full-glass' && !vscode.extensions.getExtension(COMPANION_EXTENSIONS.customUiStyle)) {
     missing.push({
       id: COMPANION_EXTENSIONS.customUiStyle,
-      name: 'Custom UI Style (required for 12px radius & macOS glass)'
+      name: 'Custom UI Style (required for 12px radius & OS glass backdrop)'
     });
   }
 
@@ -81,21 +82,27 @@ async function offerCompanionExtensions(mode: SetupMode): Promise<void> {
 
 async function runApplySetup(context: vscode.ExtensionContext): Promise<void> {
   const isMac = process.platform === 'darwin';
+  const isWin = process.platform === 'win32';
+  const glassDescription = isMac
+    ? 'Recommended on macOS (under-window vibrancy)'
+    : isWin
+      ? 'Windows 11 native Acrylic glass'
+      : 'Requires Custom UI Style';
 
   const modePick = await vscode.window.showQuickPick<
     vscode.QuickPickItem & { mode: SetupMode }
   >(
     [
       {
-        label: '$(sparkle) Full macOS Glass + Islands',
-        description: isMac ? 'Recommended on macOS' : 'Requires Custom UI Style',
+        label: '$(sparkle) Full Glass + Islands',
+        description: glassDescription,
         detail:
-          'Native Modern UI Islands (5px gap), 12px corners, seamless macOS Liquid Glass vibrancy, IntelliJ Git colors & Dark/Light auto-switch.',
+          'Native Modern UI Islands (5px gap), 12px corners, OS glass backdrop (macOS Vibrancy / Windows 11 Acrylic), IntelliJ Git colors & Dark/Light auto-switch.',
         mode: 'full-glass'
       },
       {
         label: '$(layout) Native Islands Only',
-        description: 'Zero patching — ideal for Windows/Linux or locked corporate Macs',
+        description: 'Zero patching — works on any OS & locked corporate machines',
         detail:
           'Uses only built-in VS Code settings: Dark & Light themes, Islands layout (5px gap), Explorer guides (18px indent) & IntelliJ Git colors.',
         mode: 'native-islands'
@@ -140,14 +147,18 @@ async function runApplySetup(context: vscode.ExtensionContext): Promise<void> {
     vscode.extensions.getExtension(COMPANION_EXTENSIONS.jetbrainsIcons)
   );
   const settings = buildSettingsForMode(modePick.mode, presetId, {
-    useJetbrainsIcons: hasJetbrainsIcons
+    useJetbrainsIcons: hasJetbrainsIcons,
+    platform: process.platform
   });
 
   await applyGlobalSettings(settings);
 
   if (modePick.mode === 'full-glass') {
+    const restartHint = isMac
+      ? 'fully restart VS Code (Cmd+Q)'
+      : 'fully close and reopen VS Code';
     const action = await vscode.window.showInformationMessage(
-      'IntelliJ Glass Islands applied! Run "Custom UI Style: Reload" and fully restart VS Code (Cmd+Q) so macOS vibrancy takes effect.',
+      `IntelliJ Glass Islands applied! Run "Custom UI Style: Reload" and ${restartHint} so the OS glass effect takes effect.`,
       'Run Custom UI Style: Reload',
       'Done'
     );
@@ -182,11 +193,15 @@ async function runTuneTransparency(context: vscode.ExtensionContext): Promise<vo
   }
 
   await saveBackupIfMissing(context);
-  const stylesheet = buildGlassStylesheet(presetPick.id);
-  await applyGlobalSettings({ 'custom-ui-style.stylesheet': stylesheet });
+  const electronConfig = buildElectronVibrancyConfig(process.platform);
+  const stylesheet = buildGlassStylesheet(presetPick.id, 12, process.platform);
+  await applyGlobalSettings({
+    'custom-ui-style.electron': electronConfig,
+    'custom-ui-style.stylesheet': stylesheet
+  });
 
   const action = await vscode.window.showInformationMessage(
-    `Updated glass transparency to "${presetPick.label}". Reload Custom UI Style to apply.`,
+    `Updated glass transparency to "${presetPick.label}". Reload Custom UI Style (and restart VS Code on first Windows Acrylic switch) to apply.`,
     'Run Custom UI Style: Reload',
     'Later'
   );

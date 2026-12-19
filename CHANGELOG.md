@@ -2,6 +2,13 @@
 
 All notable changes to **IntelliJ Glass Islands** will be documented in this file.
 
+## [0.2.0] - 2026-12-19
+
+### Fixed
+- **Windows 11 Glass Support (#1):** Replaced macOS-only `vibrancy` + `transparent: true` with platform-specific Windows 11 native Acrylic (`backgroundMaterial: "acrylic"` without `transparent: true`) so Windows no longer renders a completely see-through unblurred sidebar.
+- Added dedicated frosted shell tint levels for Windows across **Subtle**, **Balanced**, and **Ultra Glass** presets so all three transparency modes visibly adjust both the sidebar and editor surfaces.
+- `Tune Glass Transparency` now also refreshes `custom-ui-style.electron` for the current OS so upgrading Windows users get the Acrylic fix automatically.
+
 ## [0.1.0] - 2026-12-18
 
 ### Added

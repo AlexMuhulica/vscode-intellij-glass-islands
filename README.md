@@ -26,7 +26,7 @@ An IntelliJ-inspired **rounded Islands UI**, **macOS Liquid Glass vibrancy**, **
   - Explorer Sticky Scroll enabled
   - Top Activity Bar so the Explorer island gets four clean rounded corners
 - **Two Setup Modes (Works Everywhere):**
-  - **Full macOS Glass + Islands:** Native Modern UI Islands (`5px` spacing), `12px` card corner radius, seamless macOS `under-window` vibrancy across Sidebar/Titlebar/Statusbar, and tunable translucent Editor/Panel cards via [Custom UI Style](https://marketplace.visualstudio.com/items?itemName=subframe7536.custom-ui-style).
+  - **Full Glass + Islands:** Native Modern UI Islands (`5px` spacing), `12px` card corner radius, OS-native glass backdrop (**macOS `under-window` Vibrancy** and **Windows 11 `acrylic` backdrop**), and tunable translucent surfaces via [Custom UI Style](https://marketplace.visualstudio.com/items?itemName=subframe7536.custom-ui-style).
   - **Native Islands Only:** Zero binary patching — works out of the box on macOS, Windows, Linux, and locked-down corporate machines.
 - **Safe Backup & Restore:** Automatically snapshots your previous global settings before applying changes so you can roll back in one command.
 
