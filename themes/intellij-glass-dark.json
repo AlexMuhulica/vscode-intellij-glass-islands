@@ -176,7 +176,7 @@
     "scrollbarSlider.activeBackground": "#7a859c95",
 
     "editorGutter.addedBackground": "#73c991",
-    "editorGutter.modifiedBackground": "#61afef",
+    "editorGutter.modifiedBackground": "#d19a66",
     "editorGutter.deletedBackground": "#e06c75",
     "diffEditor.insertedLineBackground": "#73c9911f",
     "diffEditor.removedLineBackground": "#e06c751f",
@@ -286,6 +286,11 @@
       "name": "LaTeX Arguments",
       "scope": ["variable.parameter.function.latex", "entity.name.section.latex"],
       "settings": { "foreground": "#e5c07b" }
+    },
+    {
+      "name": "TODO & FIXME Annotations",
+      "scope": ["keyword.todo.comment", "keyword.todo.markdown"],
+      "settings": { "foreground": "#e68a2e" }
     }
   ]
 }

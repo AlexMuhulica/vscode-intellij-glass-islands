@@ -1,0 +1,18 @@
+{
+  "scopeName": "todo.csharp.injection",
+  "injectionSelector": "L:source.cs - comment - string, L:meta.embedded.block.csharp - comment - string",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.cs",
+      "match": "(?i)(?:^\\s+)?(?<!/)(//)(?!/)(?:.*?(\\b(?:todo|fixme)\\b.*)|.*)$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.comment.cs"
+        },
+        "2": {
+          "name": "keyword.todo.comment"
+        }
+      }
+    }
+  ]
+}

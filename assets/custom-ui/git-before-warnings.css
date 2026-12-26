@@ -1,0 +1,17 @@
+/* IntelliJ Glass Islands — Git file status priority over warnings in Explorer & Editor Tabs.
+   Errors remain highest priority. Loaded via "custom-ui-style.external.imports".
+
+   VS Code emits `color: var(warning, var(gitStatus, inherit))`. Resetting the warning
+   variable on the icon label lets the Git status win; items without a Git status inherit
+   warning yellow from the parent container. */
+
+.explorer-folders-view .monaco-tl-contents > .monaco-icon-label.monaco-decoration-itemColor,
+.tabs-container > .tab > .monaco-icon-label.monaco-decoration-itemColor {
+  --vscode-list-warningForeground: initial;
+}
+
+/* pfrgtr / pfr8qf = symlink and "unknown" decorations (which carry no color of their own).
+   Focused selection keeps white foreground. */
+:is(.explorer-folders-view .monaco-tl-contents, .tabs-container > .tab):has(> .monaco-icon-label.monaco-decoration-itemColor:not(.monaco-decoration-itemColor-pfrgtr, .monaco-decoration-itemColor-pfr8qf)):not(.monaco-list:focus .selected *) {
+  color: var(--vscode-list-warningForeground) !important;
+}

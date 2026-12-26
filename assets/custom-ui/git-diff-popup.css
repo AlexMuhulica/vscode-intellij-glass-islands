@@ -1,0 +1,75 @@
+/* IntelliJ Glass Islands — Rounded floating card for inline Git dirty-diff peek popup.
+   Paired with git-diff-popup.js (triggered via the `git-diff-popup` animation). */
+
+.monaco-editor .zone-widget.dirty-diff {
+  --popup-bg: var(--vscode-editor-background);
+  --popup-head: color-mix(in srgb, var(--vscode-editor-background), var(--vscode-editor-foreground) 7%);
+  --popup-border: color-mix(in srgb, var(--vscode-editor-background), var(--vscode-editor-foreground) 22%);
+  --vscode-diffEditor-insertedLineBackground: rgba(115, 201, 145, 0.12);
+  --vscode-diffEditor-insertedTextBackground: rgba(115, 201, 145, 0.2);
+  --vscode-diffEditor-removedLineBackground: rgba(224, 108, 117, 0.12);
+  --vscode-diffEditor-removedTextBackground: rgba(224, 108, 117, 0.22);
+}
+
+.monaco-editor .zone-widget.dirty-diff > .peekview-widget {
+  box-sizing: border-box;
+  width: calc(100% - 10px) !important;
+  margin-left: 4px;
+  border: 1px solid var(--popup-border) !important;
+  border-radius: 10px;
+  background: var(--popup-bg) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  animation: git-diff-popup 0.14s ease-in;
+}
+
+/* Header */
+.monaco-editor .zone-widget.dirty-diff .head {
+  background: var(--popup-head) !important;
+}
+.monaco-editor .zone-widget.dirty-diff .head .peekview-title {
+  margin-left: 12px;
+  font-size: 12px;
+}
+.monaco-editor .zone-widget.dirty-diff .head .filename {
+  color: var(--vscode-foreground) !important;
+  font-weight: 600;
+}
+.monaco-editor .zone-widget.dirty-diff .head .dirname {
+  color: var(--vscode-descriptionForeground) !important;
+}
+.monaco-editor .zone-widget.dirty-diff .head .peekview-actions {
+  padding-right: 6px;
+}
+.monaco-editor .zone-widget.dirty-diff .head .action-label {
+  border-radius: 5px;
+}
+.monaco-editor .zone-widget.dirty-diff .peekview-widget > .body {
+  border-top-color: var(--popup-border) !important;
+}
+
+/* Old | New line-number columns with clean spacing */
+.monaco-editor .zone-widget.dirty-diff .body > .monaco-diff-editor {
+  left: 6px;
+}
+.monaco-editor .zone-widget.dirty-diff .editor.modified .line-numbers {
+  transform: translateX(6px);
+}
+
+/* Pull vertical scrollbar and overview ruler inward to match the card width */
+.monaco-editor .zone-widget.dirty-diff .editor.modified :is(.scrollbar.vertical, .decorationsOverviewRuler) {
+  transform: translateX(-16px);
+}
+
+/* Softly rounded word-level diff highlights */
+.monaco-editor .zone-widget.dirty-diff :is(.char-insert, .char-delete) {
+  border-radius: 3px;
+}
+
+/* Hide the default pointer triangle above the card */
+.monaco-editor:has(.zone-widget.dirty-diff) .view-overlays [class*="arrow-decoration-"] {
+  display: none;
+}
+
+@keyframes git-diff-popup {
+  from { opacity: 0; }
+}

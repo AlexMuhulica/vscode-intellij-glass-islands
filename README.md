@@ -22,13 +22,18 @@ An IntelliJ-inspired **rounded Islands UI**, **macOS Liquid Glass vibrancy**, **
   - **Modified / Renamed (`M`, `R`)** → Blue
   - **Deleted (`D`)** → Muted Grey
   - **Conflicting (`C`)** → Bright Red
-  - **Errors / Warnings in Explorer** → Orange / Amber *(cleanly separated from red untracked files)*
-  - **IntelliJ Git Workflow:** Automatically enables `git.enableSmartCommit` (tracked files only) and separates untracked files (`git.untrackedChanges: "separate"`).
+  - **Errors / Warnings in Explorer & Tabs** → Orange / Amber *(Git status colors take visual priority over warning yellow, while errors remain highest priority)*
+  - **IntelliJ Git Workflow:** Automatically enables `git.enableSmartCommit` (tracked files only), separates untracked files (`git.untrackedChanges: "separate"`), styles the editor Git gutter as a rounded `4px` IntelliJ bar (`6px` on contiguous block hover), turns the inline diff peek into a compact rounded card with 2-line context, and adds a **Revert Change** button for already-staged hunks.
+- **Secondary Sidebar (Chat / Agent Sessions) Glass:**
+  - Extends seamless frosted glass and elevated rounded input/code-block cards to the right Chat & Sessions sidebar in both Dark and Light modes.
 - **Cleaner Explorer & Editor Ergonomics:**
   - `18px` tree indentation (up from VS Code's cramped `8px` default) + always-visible indent guides + Sticky Scroll
   - Top Activity Bar so the Explorer island gets four clean rounded corners
   - **Middle-Click Navigation:** Native `editor.mouseMiddleClickAction: "ctrlLeftClick"` (middle-click a call to jump to definition, just like IntelliJ)
-  - **JetBrains Mono Typography:** Configured with ligatures and `1.6` line height (gracefully falls back to Menlo/Consolas if not installed)
+  - **JetBrains Mono Typography:** Configured with ligatures and `1.6` line height (gracefully falls back to `Cascadia Code` / `Consolas` / `Menlo` if not installed)
+  - **Orange `TODO` / `FIXME` Highlighting:** Automatic TextMate grammar injections highlight `TODO` and `FIXME` comments in orange across 100+ programming, config, and markup languages (and in Markdown Preview).
+- **LaTeX `booktabs` + One Dark / One Light Markdown Preview:**
+  - Built-in Markdown Preview styling with academic `booktabs`-style tables, soft inline code pills, One Dark / One Light syntax highlighting, and clean PDF/print output — works even in Restricted Mode.
 - **IntelliJ-style `Show usages` Popup & Navigation:**
   - Single-click **`Show usages`** CodeLens above functions, methods, classes, and interfaces across all languages with a language server (or press `Option+Cmd+F7` / `Ctrl+Alt+F7`).
   - **Smart behavior:** Jumps directly to a single usage with a temporary `"It's the only usage in Project Files"` inline badge; opens a compact frosted-glass searchable popup when multiple usages exist.
@@ -68,9 +73,8 @@ Open the Command Palette (`Cmd + Shift + P` on macOS / `Ctrl + Shift + P` on Win
 
 ## Recommended Companion Extensions
 
-- **[Custom UI Style](https://marketplace.visualstudio.com/items?itemName=subframe7536.custom-ui-style)** (`subframe7536.custom-ui-style`) — enables native macOS `vibrancy`, Windows 11 `acrylic` backdrop, and `12px` island corners.
+- **[Custom UI Style](https://marketplace.visualstudio.com/items?itemName=subframe7536.custom-ui-style)** (`subframe7536.custom-ui-style`) — enables native macOS `vibrancy`, Windows 11 `acrylic` backdrop, `12px` island corners, and the IntelliJ Git gutter / diff popup enhancements.
 - **[JetBrains New UI File Icon Theme](https://marketplace.visualstudio.com/items?itemName=fogio.jetbrains-file-icon-theme)** (`fogio.jetbrains-file-icon-theme`) — crisp JetBrains folder & file icons.
-- **[Markdown Preview Github Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles)** (`bierner.markdown-preview-github-styles`) — clean tables and typography in VS Code's Markdown preview.
 
 ---
 
@@ -78,16 +82,25 @@ Open the Command Palette (`Cmd + Shift + P` on macOS / `Ctrl + Shift + P` on Win
 
 ```text
 ├── assets/
+│   ├── custom-ui/                   # Modular CSS & JS synced to globalStorage for Custom UI Style
+│   ├── markdown/                    # Built-in LaTeX booktabs Markdown Preview CSS & TODO highlighter
 │   ├── icon.png                     # 256×256 Marketplace icon
 │   ├── demo-dark.png                # macOS Dark Mode preview
 │   └── demo-light.png               # macOS Light Mode preview
+├── syntaxes/                        # TextMate comment injections for orange TODO/FIXME highlighting
 ├── src/
+│   ├── customUiAssets.ts            # Syncs CSS/JS to version-independent globalStorageUri
+│   ├── customUiImports.ts           # Pure merge/cleanup logic for custom-ui-style.external.imports
 │   ├── extension.ts                 # VS Code command registration, wizard & backup/restore
 │   ├── presets.ts                   # Pure platform-aware config & Dark/Light glass builders
+│   ├── revertStaged.ts              # "Revert Change" action for staged hunks in dirty-diff peek
+│   ├── revertStagedCore.ts          # Pure line-span & hunk replacement planner
 │   ├── usages.ts                    # IntelliJ-style Show usages CodeLens, popup & badges
 │   └── usagesCore.ts                # Pure symbol filtering & language rules
 ├── test/
+│   ├── customUiImports.test.ts      # External imports merge & backup backfill tests
 │   ├── presets.test.ts              # Platform & preset unit tests (node:test)
+│   ├── revertStaged.test.ts         # Staged hunk revert planner tests
 │   └── usages.test.ts               # Symbol filtering unit tests (node:test)
 ├── themes/
 │   ├── intellij-glass-dark.json     # Vivid Dark Islands + IntelliJ VCS color theme
@@ -108,7 +121,7 @@ npm run package
 Install the generated `.vsix` locally:
 
 ```bash
-code --install-extension intellij-glass-islands-0.3.1.vsix
+code --install-extension intellij-glass-islands-0.4.0.vsix
 ```
 
 ---

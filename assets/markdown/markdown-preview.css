@@ -1,0 +1,481 @@
+/* ==========================================================================
+   IntelliJ Glass Islands — Markdown Preview Theme (LaTeX booktabs + One Dark / One Light)
+   ========================================================================== */
+
+/* ---------- 1. Typography & Layout Variables ------------------------------ */
+
+:root {
+  --md-font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --md-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --md-font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, Menlo, monospace;
+
+  --md-font-size: 15.5px;
+  --md-line-height: 1.68;
+  --md-max-width: 1240px;
+}
+
+/* ---------- 2. Dark Mode — One Dark Pro Night Flat ------------------------ */
+
+body.vscode-dark,
+body.vscode-high-contrast,
+html:has(body.vscode-dark),
+html:has(body.vscode-high-contrast) {
+  --bg: #16191d;
+  --bg-elevated: #1c2026;
+  --bg-subtle: #191d23;
+  --bg-hover: rgba(255, 255, 255, 0.03);
+  --bg-code-inline: rgba(209, 154, 102, 0.11);
+  --border-code-inline: rgba(209, 154, 102, 0.25);
+
+  --text: #cfd6e0;
+  --text-strong: #e8edf5;
+  --text-muted: #8b93a1;
+
+  --heading-1: #edf1f7;
+  --heading-2: #e4e9f1;
+  --heading-3: #d8dfe9;
+  --heading-4: #cfd6e0;
+
+  --table-header: #edf1f7;
+  --link: #61afef;
+  --link-hover: #82c4f8;
+  --code-inline: #d19a66;
+  --todo: #e68a2e;
+  --marker: #6b7382;
+
+  --rule-strong: #5c6370;     /* LaTeX booktabs \toprule / \bottomrule */
+  --rule-mid: #4b5263;        /* LaTeX booktabs \midrule */
+  --rule-subtle: #272c35;
+
+  --quote-bg: #1a1e24;
+  --quote-border: #5c6370;
+  --quote-text: #abb2bf;
+
+  /* One Dark Pro Syntax Highlighting */
+  --syn-comment: #5c6370;
+  --syn-keyword: #c678dd;
+  --syn-string: #98c379;
+  --syn-number: #d19a66;
+  --syn-function: #61afef;
+  --syn-type: #e5c07b;
+  --syn-variable: #e06c75;
+  --syn-builtin: #56b6c2;
+}
+
+/* ---------- 3. Light Mode — One Light + LaTeX Paper ----------------------- */
+
+body.vscode-light,
+body.vscode-high-contrast-light,
+html:has(body.vscode-light),
+html:has(body.vscode-high-contrast-light) {
+  --bg: #fafafa;
+  --bg-elevated: #f2f3f5;
+  --bg-subtle: #f5f6f8;
+  --bg-hover: rgba(0, 0, 0, 0.025);
+  --bg-code-inline: rgba(181, 98, 0, 0.08);
+  --border-code-inline: rgba(181, 98, 0, 0.22);
+
+  --text: #282c34;
+  --text-strong: #16191d;
+  --text-muted: #696c77;
+
+  --heading-1: #16191d;
+  --heading-2: #1f2329;
+  --heading-3: #282c34;
+  --heading-4: #383a42;
+
+  --table-header: #16191d;
+  --link: #4078f2;
+  --link-hover: #255cd6;
+  --code-inline: #b56200;
+  --todo: #d46211;
+  --marker: #8c929d;
+
+  --rule-strong: #282c34;     /* Classic LaTeX booktabs rule */
+  --rule-mid: #696c77;
+  --rule-subtle: #e2e5ea;
+
+  --quote-bg: #f3f4f7;
+  --quote-border: #9ca3af;
+  --quote-text: #4b5263;
+
+  /* One Light Syntax Highlighting */
+  --syn-comment: #a0a1a7;
+  --syn-keyword: #a626a4;
+  --syn-string: #50a14f;
+  --syn-number: #986801;
+  --syn-function: #4078f2;
+  --syn-type: #c18401;
+  --syn-variable: #e45649;
+  --syn-builtin: #0184bc;
+}
+
+/* ---------- 4. Base Layout & Typography ----------------------------------- */
+
+html {
+  background-color: var(--bg) !important;
+}
+
+body.vscode-body {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  font-family: var(--md-font-body) !important;
+  font-size: var(--md-font-size) !important;
+  line-height: var(--md-line-height) !important;
+  letter-spacing: 0;
+  max-width: var(--md-max-width);
+  margin: 0 auto !important;
+  padding: 36px 56px 80px !important;
+  box-sizing: border-box;
+  -webkit-font-smoothing: auto;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  text-rendering: optimizeLegibility;
+}
+
+@media (max-width: 720px) {
+  body.vscode-body {
+    padding: 24px 20px 64px !important;
+  }
+}
+
+/* ---------- 5. Headings (LaTeX Hierarchy) --------------------------------- */
+
+body.vscode-body h1,
+body.vscode-body h2,
+body.vscode-body h3,
+body.vscode-body h4,
+body.vscode-body h5,
+body.vscode-body h6 {
+  font-family: var(--md-font-display) !important;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin-top: 1.85em;
+  margin-bottom: 0.65em;
+  border-color: var(--rule-subtle) !important;
+}
+
+body.vscode-body h1 {
+  font-size: 1.95em;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  color: var(--heading-1);
+  margin-top: 0.2em;
+  margin-bottom: 0.9em;
+  padding-bottom: 0.35em;
+  border-bottom: 1.5px solid var(--rule-mid) !important;
+}
+
+body.vscode-body h2 {
+  font-size: 1.5em;
+  color: var(--heading-2);
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid var(--rule-subtle) !important;
+}
+
+body.vscode-body h3 {
+  font-size: 1.22em;
+  color: var(--heading-3);
+  border-bottom: none !important;
+}
+
+body.vscode-body h4 {
+  font-size: 1.06em;
+  color: var(--heading-4);
+}
+
+body.vscode-body h5,
+body.vscode-body h6 {
+  font-size: 0.98em;
+  color: var(--text-muted);
+}
+
+/* ---------- 6. Paragraphs, Emphasis, Links, Dividers ---------------------- */
+
+body.vscode-body p {
+  margin-top: 0;
+  margin-bottom: 1.05em;
+}
+
+body.vscode-body strong,
+body.vscode-body b {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+body.vscode-body em,
+body.vscode-body i {
+  font-style: italic;
+}
+
+body.vscode-body a {
+  color: var(--link) !important;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+body.vscode-body a:hover {
+  color: var(--link-hover) !important;
+  text-decoration: none;
+  border-bottom-color: currentColor;
+}
+
+body.vscode-body hr {
+  border: 0 !important;
+  height: 1px;
+  background-color: var(--rule-subtle);
+  margin: 2em 0;
+}
+
+/* ---------- 7. Lists ------------------------------------------------------ */
+
+body.vscode-body ul,
+body.vscode-body ol {
+  margin-top: 0.3em;
+  margin-bottom: 1.1em;
+  padding-left: 1.65em;
+}
+
+body.vscode-body li {
+  margin-bottom: 0.32em;
+}
+
+body.vscode-body li::marker {
+  color: var(--marker);
+}
+
+body.vscode-body li > ul,
+body.vscode-body li > ol {
+  margin-top: 0.3em;
+  margin-bottom: 0.35em;
+}
+
+body.vscode-body li > p {
+  margin-bottom: 0.45em;
+}
+
+/* ---------- 8. Tables (LaTeX booktabs Style) ------------------------------ */
+
+body.vscode-body table:not(.frontmatter) {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin: 1.5em 0 1.8em;
+  font-size: 0.93em;
+  line-height: 1.52;
+  border-top: 2px solid var(--rule-strong) !important;
+  border-bottom: 2px solid var(--rule-strong) !important;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+body.vscode-body table:not(.frontmatter) thead tr {
+  background-color: var(--bg-elevated);
+}
+
+body.vscode-body table:not(.frontmatter) th {
+  font-weight: 700;
+  color: var(--table-header);
+  text-align: left;
+  vertical-align: bottom;
+  padding: 10px 14px;
+  border: none !important;
+  border-bottom: 1.25px solid var(--rule-mid) !important;
+  white-space: nowrap;
+}
+
+body.vscode-body table:not(.frontmatter) td {
+  padding: 10px 14px;
+  vertical-align: top;
+  color: var(--text);
+  border: none !important;
+}
+
+body.vscode-body table:not(.frontmatter) > tbody > tr + tr > td {
+  border-top: 1px solid var(--rule-subtle) !important;
+}
+
+body.vscode-body table:not(.frontmatter) tbody tr:nth-child(even) {
+  background-color: var(--bg-subtle);
+}
+
+body.vscode-body table:not(.frontmatter) tbody tr:hover {
+  background-color: var(--bg-hover);
+}
+
+body.vscode-body table:not(.frontmatter) th:first-child,
+body.vscode-body table:not(.frontmatter) td:first-child {
+  padding-left: 10px;
+}
+
+body.vscode-body table:not(.frontmatter) th:last-child,
+body.vscode-body table:not(.frontmatter) td:last-child {
+  padding-right: 10px;
+}
+
+/* ---------- 9. Inline Code & Code Blocks ---------------------------------- */
+
+body.vscode-body code {
+  font-family: var(--md-font-mono) !important;
+  font-size: 0.86em;
+  line-height: 1.4;
+  color: var(--code-inline) !important;
+  background-color: var(--bg-code-inline);
+  border: 1px solid var(--border-code-inline);
+  border-radius: 4px;
+  padding: 0.08em 0.42em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+body.vscode-body pre,
+body.vscode-body pre.hljs {
+  background-color: var(--bg-elevated) !important;
+  border: 1px solid var(--rule-subtle) !important;
+  border-radius: 6px;
+  margin: 1.25em 0 1.45em;
+  padding: 0;
+  overflow-x: auto;
+}
+
+body.vscode-body pre:not(.hljs) {
+  padding: 14px 18px;
+}
+
+body.vscode-body pre.hljs code > div {
+  padding: 14px 18px;
+  background: transparent !important;
+}
+
+body.vscode-body pre code,
+body.vscode-body pre.hljs code {
+  display: block;
+  font-family: var(--md-font-mono) !important;
+  font-size: 0.87em;
+  line-height: 1.55;
+  color: var(--text) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0;
+  padding: 0;
+}
+
+/* One Dark / One Light Syntax Colors for Code Blocks */
+body.vscode-body .hljs-comment,
+body.vscode-body .hljs-quote {
+  color: var(--syn-comment) !important;
+  font-style: italic;
+}
+
+body.vscode-body .hljs-keyword,
+body.vscode-body .hljs-selector-tag,
+body.vscode-body .hljs-doctag {
+  color: var(--syn-keyword) !important;
+}
+
+body.vscode-body .hljs-string,
+body.vscode-body .hljs-regexp,
+body.vscode-body .hljs-addition,
+body.vscode-body .hljs-attribute {
+  color: var(--syn-string) !important;
+}
+
+body.vscode-body .hljs-number,
+body.vscode-body .hljs-literal,
+body.vscode-body .hljs-attr {
+  color: var(--syn-number) !important;
+}
+
+body.vscode-body .hljs-title,
+body.vscode-body .hljs-title\.function_,
+body.vscode-body .hljs-section {
+  color: var(--syn-function) !important;
+}
+
+body.vscode-body .hljs-type,
+body.vscode-body .hljs-class .hljs-title,
+body.vscode-body .hljs-title\.class_ {
+  color: var(--syn-type) !important;
+}
+
+body.vscode-body .hljs-variable,
+body.vscode-body .hljs-name,
+body.vscode-body .hljs-tag,
+body.vscode-body .hljs-deletion {
+  color: var(--syn-variable) !important;
+}
+
+body.vscode-body .hljs-built_in,
+body.vscode-body .hljs-symbol,
+body.vscode-body .hljs-bullet,
+body.vscode-body .hljs-meta {
+  color: var(--syn-builtin) !important;
+}
+
+/* TODO / FIXME highlights (ranges supplied by todo-preview.js) */
+::highlight(todo) {
+  color: var(--todo);
+}
+
+/* ---------- 10. Blockquotes, Images, Details ------------------------------ */
+
+body.vscode-body blockquote {
+  margin: 1.25em 0;
+  padding: 0.7em 1.15em;
+  background-color: var(--quote-bg) !important;
+  border-left: 3px solid var(--quote-border) !important;
+  border-radius: 0 4px 4px 0;
+  color: var(--quote-text);
+  font-style: italic;
+}
+
+body.vscode-body blockquote > :first-child {
+  margin-top: 0;
+}
+
+body.vscode-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+body.vscode-body img {
+  display: block;
+  margin: 1.4em auto;
+  border-radius: 4px;
+  max-width: 100%;
+  height: auto;
+}
+
+body.vscode-body details {
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--rule-subtle);
+  border-radius: 5px;
+}
+
+body.vscode-body summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+/* ---------- 11. Selection & Print ----------------------------------------- */
+
+body.vscode-body ::selection {
+  background-color: rgba(97, 175, 239, 0.28);
+}
+
+body.vscode-light ::selection {
+  background-color: rgba(64, 120, 242, 0.2);
+}
+
+@media print {
+  html,
+  body.vscode-body {
+    background-color: #ffffff !important;
+    color: #16191d !important;
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}

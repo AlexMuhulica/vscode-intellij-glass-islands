@@ -1,8 +1,8 @@
 {
   "name": "intellij-glass-islands",
   "displayName": "IntelliJ Glass Islands",
-  "description": "IntelliJ-inspired rounded Islands layout, Git VCS colors, Explorer hierarchy guides, and OS glass backdrop (macOS Vibrancy & Windows 11 Acrylic) for VS Code (Dark & Light).",
-  "version": "0.3.1",
+  "description": "IntelliJ-inspired rounded Islands UI, OS glass backdrop (macOS Vibrancy & Windows 11 Acrylic), Git VCS colors & gutter, Show usages popup, orange TODO/FIXME, and LaTeX-style Markdown Preview.",
+  "version": "0.4.0",
   "publisher": "AlexanderMuhulica",
   "license": "MIT",
   "icon": "assets/icon.png",
@@ -22,7 +22,9 @@
     "glass",
     "macos",
     "vibrancy",
-    "modern-ui",
+    "acrylic",
+    "markdown",
+    "todo",
     "dark",
     "light"
   ],
@@ -34,8 +36,13 @@
     "color": "#111317",
     "theme": "dark"
   },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
   "engines": {
-    "vscode": "^1.96.0"
+    "vscode": "^1.100.0"
   },
   "main": "./dist/extension.js",
   "activationEvents": [
@@ -56,6 +63,209 @@
         "path": "./themes/intellij-glass-light.json"
       }
     ],
+    "markdown.previewStyles": [
+      "./assets/markdown/markdown-preview.css"
+    ],
+    "markdown.previewScripts": [
+      "./assets/markdown/todo-preview.js"
+    ],
+    "grammars": [
+      {
+        "scopeName": "todo.comment.injection",
+        "path": "./syntaxes/todo.json",
+        "injectTo": [
+          "source.asp.vb.net",
+          "source.assembly",
+          "source.astro",
+          "source.batchfile",
+          "source.bst",
+          "source.c",
+          "source.clojure",
+          "source.cmake",
+          "source.cmakecache",
+          "source.codex-rules",
+          "source.coffee",
+          "source.cpp",
+          "source.cpp.embedded.latex",
+          "source.cpp.embedded.macro",
+          "source.cs",
+          "source.css",
+          "source.css.less",
+          "source.css.scss",
+          "source.cuda-cpp",
+          "source.dart",
+          "source.diff",
+          "source.dockerfile",
+          "source.dotenv",
+          "source.elixir",
+          "source.erlang",
+          "source.fish",
+          "source.fsharp",
+          "source.go",
+          "source.gradle-build",
+          "source.gradle-kotlin-dsl",
+          "source.graphql",
+          "source.groovy",
+          "source.haskell",
+          "source.hcl",
+          "source.hlsl",
+          "source.ignore",
+          "source.ini",
+          "source.java",
+          "source.java-properties",
+          "source.js",
+          "source.js.jsx",
+          "source.json",
+          "source.json.comments",
+          "source.json.comments.snippets",
+          "source.json5",
+          "source.jsonc",
+          "source.julia",
+          "source.kotlin",
+          "source.lisp",
+          "source.lua",
+          "source.makefile",
+          "source.matlab",
+          "source.nix",
+          "source.objc",
+          "source.objcpp",
+          "source.ocaml",
+          "source.perl",
+          "source.perl.6",
+          "source.php",
+          "source.pip-requirements",
+          "source.powershell",
+          "source.prisma",
+          "source.proto",
+          "source.python",
+          "source.qdoc",
+          "source.qml",
+          "source.qmldir",
+          "source.qrc",
+          "source.qss",
+          "source.qt-pysidedeployspec",
+          "source.qt-ts",
+          "source.qtd",
+          "source.r",
+          "source.rnc",
+          "source.rst",
+          "source.ruby",
+          "source.rust",
+          "source.scala",
+          "source.shaderlab",
+          "source.shell",
+          "source.solidity",
+          "source.sql",
+          "source.svelte",
+          "source.swift",
+          "source.terraform",
+          "source.toml",
+          "source.ts",
+          "source.tsx",
+          "source.typst",
+          "source.ui",
+          "source.viml",
+          "source.vue",
+          "source.yaml",
+          "source.zig",
+          "text.bibtex",
+          "text.git-commit",
+          "text.git-rebase",
+          "text.html.cshtml",
+          "text.html.derivative",
+          "text.html.handlebars",
+          "text.html.markdown",
+          "text.html.markdown.math",
+          "text.html.markdown.prompt",
+          "text.html.php",
+          "text.latex_workshop.log",
+          "text.pug",
+          "text.tex",
+          "text.tex.doctex",
+          "text.tex.latex",
+          "text.tex.latex.jlweave",
+          "text.tex.latex.pweave",
+          "text.tex.latex.rsweave",
+          "text.tex.markdown_latex_combined",
+          "text.wat",
+          "text.xml",
+          "text.xml.dtd",
+          "text.xml.xsl"
+        ]
+      },
+      {
+        "scopeName": "todo.slash.injection",
+        "path": "./syntaxes/todo-slash.json",
+        "injectTo": [
+          "source.css.less",
+          "source.json.comments",
+          "source.rust",
+          "source.dart",
+          "source.groovy",
+          "source.gradle-build",
+          "source.fsharp",
+          "text.html.markdown"
+        ]
+      },
+      {
+        "scopeName": "todo.hash.injection",
+        "path": "./syntaxes/todo-hash.json",
+        "injectTo": [
+          "source.shell",
+          "source.dockerfile",
+          "source.cmake",
+          "source.java-properties",
+          "source.dotenv",
+          "source.ignore",
+          "source.pip-requirements",
+          "source.qmldir",
+          "text.html.markdown"
+        ]
+      },
+      {
+        "scopeName": "todo.csharp.injection",
+        "path": "./syntaxes/todo-csharp.json",
+        "injectTo": [
+          "source.cs",
+          "text.html.markdown"
+        ]
+      },
+      {
+        "scopeName": "todo.markdown.injection",
+        "path": "./syntaxes/todo-markdown.json",
+        "injectTo": [
+          "text.html.markdown"
+        ]
+      }
+    ],
+    "configurationDefaults": {
+      "editor.tokenColorCustomizations": {
+        "textMateRules": [
+          {
+            "scope": [
+              "keyword.todo.comment",
+              "keyword.todo.markdown"
+            ],
+            "settings": {
+              "foreground": "#e68a2e"
+            }
+          }
+        ],
+        "[*Light*]": {
+          "textMateRules": [
+            {
+              "scope": [
+                "keyword.todo.comment",
+                "keyword.todo.markdown"
+              ],
+              "settings": {
+                "foreground": "#d46211"
+              }
+            }
+          ]
+        }
+      }
+    },
     "commands": [
       {
         "command": "intellijGlassIslands.applySetup",
@@ -76,8 +286,27 @@
         "command": "intellijGlassIslands.showUsages",
         "title": "Show Usages (IntelliJ Popup)",
         "category": "IntelliJ Glass Islands"
+      },
+      {
+        "command": "intellijGlassIslands.revertStagedChange",
+        "title": "Revert Change",
+        "icon": "$(discard)"
       }
     ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "intellijGlassIslands.revertStagedChange",
+          "when": "false"
+        }
+      ],
+      "scm/change/title": [
+        {
+          "command": "intellijGlassIslands.revertStagedChange",
+          "when": "config.git.enabled && !git.missing && originalResource =~ /^git\\:.*%22ref%22%3A%22HEAD%22%7D$/"
+        }
+      ]
+    },
     "keybindings": [
       {
         "command": "intellijGlassIslands.showUsages",
@@ -111,13 +340,13 @@
     "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
     "build:prod": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
     "typecheck": "tsc --noEmit",
-    "test": "esbuild test/presets.test.ts test/usages.test.ts --bundle --outdir=dist/test --format=cjs --platform=node && node --test dist/test/*.test.js",
+    "test": "esbuild test/presets.test.ts test/usages.test.ts test/customUiImports.test.ts test/revertStaged.test.ts --bundle --outdir=dist/test --format=cjs --platform=node && node --test dist/test/*.test.js",
     "vscode:prepublish": "npm run typecheck && npm run test && npm run build:prod",
     "package": "npx @vscode/vsce package"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "@types/vscode": "^1.96.0",
+    "@types/vscode": "1.100.0",
     "esbuild": "^0.25.0",
     "typescript": "^5.7.0"
   }

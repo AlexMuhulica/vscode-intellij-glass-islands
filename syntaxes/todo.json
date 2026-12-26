@@ -1,0 +1,10 @@
+{
+  "scopeName": "todo.comment.injection",
+  "injectionSelector": "L:comment - keyword.todo, L:string.quoted.docstring",
+  "patterns": [
+    {
+      "name": "keyword.todo.comment",
+      "match": "(?i)\\b(?:todo|fixme)\\b.*?(?=\\s*(?:\\*+/|--%?>|--\\}\\}|\\*\\}|\"\"\"|'''|#>|\\]\\]|=#|$))"
+    }
+  ]
+}

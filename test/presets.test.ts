@@ -4,6 +4,7 @@ import {
   DARK_THEME_ID,
   LIGHT_THEME_ID,
   MANAGED_SETTING_KEYS,
+  PROSE_LANGUAGE_SCOPE_KEY,
   TRANSPARENCY_PRESETS,
   buildElectronVibrancyConfig,
   buildGlassStylesheet,
@@ -20,12 +21,21 @@ describe('IntelliJ Glass Islands presets', () => {
     assert.equal(settings['git.enableSmartCommit'], true);
     assert.equal(settings['git.smartCommitChanges'], 'tracked');
     assert.equal(settings['git.untrackedChanges'], 'separate');
+    assert.equal(settings['scm.diffDecorationsGutterWidth'], 4);
+    assert.deepEqual(settings['scm.diffDecorationsGutterPattern'], {
+      added: false,
+      modified: false
+    });
     assert.equal(settings['editor.mouseMiddleClickAction'], 'ctrlLeftClick');
     assert.equal(settings['editor.fontLigatures'], true);
     assert.equal(
       settings['editor.fontFamily'],
-      "'JetBrains Mono', Menlo, Monaco, 'Courier New', monospace"
+      "'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, Monaco, 'Courier New', monospace"
     );
+    assert.deepEqual(settings[PROSE_LANGUAGE_SCOPE_KEY], {
+      'editor.glyphMargin': false,
+      'editor.lineDecorationsWidth': 16
+    });
     assert.equal(settings['workbench.tree.indent'], 18);
     assert.equal(settings['workbench.experimental.modernUI'], true);
     assert.equal(settings['workbench.shadows'], false);
@@ -34,6 +44,7 @@ describe('IntelliJ Glass Islands presets', () => {
       'panels.cornerRadius': 8
     });
     assert.equal('custom-ui-style.electron' in settings, false);
+    assert.equal('custom-ui-style.external.imports' in settings, false);
     assert.equal('custom-ui-style.stylesheet' in settings, false);
   });
 
@@ -120,7 +131,9 @@ describe('IntelliJ Glass Islands presets', () => {
     for (const platform of ['darwin', 'win32', 'linux']) {
       const fullSettings = buildSettingsForMode('full-glass', 'balanced', {
         useJetbrainsIcons: true,
-        platform
+        platform,
+        managedExternalImports: ['file:///tmp/intellij-glass-islands/custom-ui/chat-sidebar.css'],
+        existingExternalImports: ['file:///Users/demo/my-own.css']
       });
 
       for (const key of Object.keys(fullSettings)) {

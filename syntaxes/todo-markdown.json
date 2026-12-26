@@ -1,0 +1,10 @@
+{
+  "scopeName": "todo.markdown.injection",
+  "injectionSelector": "L:meta.paragraph.markdown - comment - meta.embedded - markup.fenced_code - markup.inline.raw - markup.underline.link - string, L:markup.heading.markdown - comment - meta.embedded - markup.fenced_code - markup.inline.raw - markup.underline.link - string, L:markup.table.markdown - comment - meta.embedded - markup.fenced_code - markup.inline.raw - markup.underline.link - string",
+  "patterns": [
+    {
+      "name": "keyword.todo.markdown",
+      "match": "(?i)\\b(?:todo|fixme)\\b"
+    }
+  ]
+}

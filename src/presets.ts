@@ -2,6 +2,11 @@ export type SetupMode = 'full-glass' | 'native-islands';
 export type TransparencyPresetId = 'subtle' | 'balanced' | 'ultra';
 export type SupportedPlatform = 'darwin' | 'win32' | 'other';
 
+import {
+  mergeExternalImports,
+  stripManagedExternalImports
+} from './customUiImports';
+
 export interface TransparencyLevels {
   darkShellAlpha: number;
   darkPanelAlpha: number;
@@ -28,8 +33,7 @@ export const LIGHT_THEME_ID = 'IntelliJ Glass Islands Light';
 
 export const COMPANION_EXTENSIONS = {
   customUiStyle: 'subframe7536.custom-ui-style',
-  jetbrainsIcons: 'fogio.jetbrains-file-icon-theme',
-  markdownGithubStyles: 'bierner.markdown-preview-github-styles'
+  jetbrainsIcons: 'fogio.jetbrains-file-icon-theme'
 } as const;
 
 export function normalizePlatform(platform: string = process.platform): SupportedPlatform {
@@ -240,10 +244,17 @@ export function buildElectronVibrancyConfig(
   return {};
 }
 
+export const PROSE_LANGUAGE_SCOPE_KEY = '[markdown][latex][tex][bibtex][plaintext]';
+
 export function buildSettingsForMode(
   mode: SetupMode,
   presetId: TransparencyPresetId = 'balanced',
-  options: { useJetbrainsIcons?: boolean; platform?: string } = {}
+  options: {
+    useJetbrainsIcons?: boolean;
+    platform?: string;
+    managedExternalImports?: readonly string[];
+    existingExternalImports?: unknown;
+  } = {}
 ): Record<string, unknown> {
   const platform = options.platform ?? process.platform;
 
@@ -254,10 +265,20 @@ export function buildSettingsForMode(
     'git.enableSmartCommit': true,
     'git.smartCommitChanges': 'tracked',
     'git.untrackedChanges': 'separate',
+    'scm.diffDecorationsGutterWidth': 4,
+    'scm.diffDecorationsGutterPattern': {
+      added: false,
+      modified: false
+    },
     'editor.mouseMiddleClickAction': 'ctrlLeftClick',
-    'editor.fontFamily': "'JetBrains Mono', Menlo, Monaco, 'Courier New', monospace",
+    'editor.fontFamily':
+      "'JetBrains Mono', 'Cascadia Code', Consolas, Menlo, Monaco, 'Courier New', monospace",
     'editor.fontLigatures': true,
     'editor.lineHeight': 1.6,
+    [PROSE_LANGUAGE_SCOPE_KEY]: {
+      'editor.glyphMargin': false,
+      'editor.lineDecorationsWidth': 16
+    },
     'workbench.tree.indent': 18,
     'workbench.tree.renderIndentGuides': 'always',
     'workbench.tree.enableStickyScroll': true,
@@ -278,6 +299,16 @@ export function buildSettingsForMode(
   if (mode === 'full-glass') {
     baseSettings['custom-ui-style.electron'] = buildElectronVibrancyConfig(platform);
     baseSettings['custom-ui-style.stylesheet'] = buildGlassStylesheet(presetId, 12, platform);
+    if (options.managedExternalImports) {
+      baseSettings['custom-ui-style.external.imports'] = mergeExternalImports(
+        options.existingExternalImports,
+        options.managedExternalImports
+      );
+    }
+  } else if (options.existingExternalImports !== undefined) {
+    baseSettings['custom-ui-style.external.imports'] = stripManagedExternalImports(
+      options.existingExternalImports
+    );
   }
 
   return baseSettings;
@@ -290,10 +321,13 @@ export const MANAGED_SETTING_KEYS: readonly string[] = [
   'git.enableSmartCommit',
   'git.smartCommitChanges',
   'git.untrackedChanges',
+  'scm.diffDecorationsGutterWidth',
+  'scm.diffDecorationsGutterPattern',
   'editor.mouseMiddleClickAction',
   'editor.fontFamily',
   'editor.fontLigatures',
   'editor.lineHeight',
+  PROSE_LANGUAGE_SCOPE_KEY,
   'workbench.iconTheme',
   'workbench.tree.indent',
   'workbench.tree.renderIndentGuides',
@@ -304,5 +338,6 @@ export const MANAGED_SETTING_KEYS: readonly string[] = [
   'workbench.activityBar.location',
   'workbench.sizeCustomizations',
   'custom-ui-style.electron',
+  'custom-ui-style.external.imports',
   'custom-ui-style.stylesheet'
 ];

@@ -2,6 +2,18 @@
 
 All notable changes to **IntelliJ Glass Islands** will be documented in this file.
 
+## [0.4.0] - 2026-12-27
+
+### Added
+- **IntelliJ-style Git Gutter & Rounded Diff Peek Popup:** Rounded `4px` editor Git gutter line flush against code (widening to `6px` across the entire contiguous hunk on hover) and a floating rounded inline diff card automatically sized to 2 lines of context above/below.
+- **"Revert Change" for Staged Hunks:** Adds a `Revert Change` button to the inline diff popup toolbar even for already-staged hunks, reverting both the editor text (undoable via `Cmd/Ctrl+Z`) and the Git index while warning safely if unstaged edits overlap.
+- **Git Status Priority Over Warnings:** Git file status colors (untracked red, modified blue, added green) now take visual priority over warning yellow in the Explorer and Editor Tabs while errors remain highest priority.
+- **Secondary Sidebar (Chat / Agent Sessions) Glass:** Extends translucent glass surfaces and elevated rounded cards for chat inputs and code blocks to the right sidebar in Dark and Light modes.
+- **IntelliJ-style Orange `TODO` / `FIXME` Highlighting:** Highlights `TODO` and `FIXME` comments across 100+ languages in the editor (`#e68a2e` Dark / `#d46211` Light) as well as inside Markdown Preview via the CSS Custom Highlight API.
+- **LaTeX `booktabs` + One Dark / One Light Markdown Preview:** Built-in clean Markdown Preview theme featuring `booktabs`-style tables, One Dark / One Light code syntax colors, clean inline code badges, and print-ready light export.
+- **Version-Independent Custom UI Asset Sync:** Automatically syncs Custom UI CSS/JS assets to VS Code's `globalStorageUri` and merges `custom-ui-style.external.imports` without overwriting user-added imports (fully restored by `Restore Previous Settings`).
+- **Prose Margin Breathing Room:** Adds clean left spacing for line numbers in Markdown, LaTeX, BibTeX, and plain-text files when `editor.glyphMargin` is hidden, plus improved Windows font fallbacks (`Cascadia Code`, `Consolas`).
+
 ## [0.3.1] - 2026-12-19
 
 ### Added

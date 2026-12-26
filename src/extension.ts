@@ -1,4 +1,6 @@
 import * as vscode from 'vscode';
+import { syncCustomUiAssetsToGlobalStorage } from './customUiAssets';
+import { backfillMissingBackupKeys, mergeExternalImports } from './customUiImports';
 import {
   COMPANION_EXTENSIONS,
   MANAGED_SETTING_KEYS,
@@ -9,6 +11,7 @@ import {
   buildGlassStylesheet,
   buildSettingsForMode
 } from './presets';
+import { registerRevertStagedFeature } from './revertStaged';
 import { registerShowUsagesFeature } from './usages';
 
 const BACKUP_STATE_KEY = 'intellijGlassIslands.settingsBackup';
@@ -18,22 +21,38 @@ interface SettingsBackup {
   values: Record<string, unknown>;
 }
 
-async function saveBackupIfMissing(context: vscode.ExtensionContext): Promise<void> {
-  const existing = context.globalState.get<SettingsBackup>(BACKUP_STATE_KEY);
-  if (existing) {
-    return;
-  }
-
-  const config = vscode.workspace.getConfiguration();
+function readCurrentGlobalValues(config: vscode.WorkspaceConfiguration): Record<string, unknown> {
   const values: Record<string, unknown> = {};
   for (const key of MANAGED_SETTING_KEYS) {
     const inspected = config.inspect(key);
     values[key] = inspected?.globalValue;
   }
+  return values;
+}
+
+async function saveBackupIfMissing(context: vscode.ExtensionContext): Promise<void> {
+  const config = vscode.workspace.getConfiguration();
+  const currentValues = readCurrentGlobalValues(config);
+  const existing = context.globalState.get<SettingsBackup>(BACKUP_STATE_KEY);
+
+  if (existing) {
+    const { updated, values } = backfillMissingBackupKeys(
+      existing.values,
+      currentValues,
+      MANAGED_SETTING_KEYS
+    );
+    if (updated) {
+      await context.globalState.update(BACKUP_STATE_KEY, {
+        savedAt: existing.savedAt,
+        values
+      } satisfies SettingsBackup);
+    }
+    return;
+  }
 
   await context.globalState.update(BACKUP_STATE_KEY, {
     savedAt: new Date().toISOString(),
-    values
+    values: currentValues
   } satisfies SettingsBackup);
 }
 
@@ -98,7 +117,7 @@ async function runApplySetup(context: vscode.ExtensionContext): Promise<void> {
         label: '$(sparkle) Full Glass + Islands',
         description: glassDescription,
         detail:
-          'Native Modern UI Islands (5px gap), 12px corners, OS glass backdrop (macOS Vibrancy / Windows 11 Acrylic), IntelliJ Git colors & Dark/Light auto-switch.',
+          'Native Modern UI Islands (5px gap), 12px corners, OS glass backdrop, IntelliJ Git gutter & diff popup, chat glass cards & Dark/Light auto-switch.',
         mode: 'full-glass'
       },
       {
@@ -144,12 +163,21 @@ async function runApplySetup(context: vscode.ExtensionContext): Promise<void> {
   await saveBackupIfMissing(context);
   await offerCompanionExtensions(modePick.mode);
 
+  const config = vscode.workspace.getConfiguration();
+  const existingExternalImports = config.inspect('custom-ui-style.external.imports')?.globalValue;
+  const managedExternalImports =
+    modePick.mode === 'full-glass'
+      ? await syncCustomUiAssetsToGlobalStorage(context)
+      : undefined;
+
   const hasJetbrainsIcons = Boolean(
     vscode.extensions.getExtension(COMPANION_EXTENSIONS.jetbrainsIcons)
   );
   const settings = buildSettingsForMode(modePick.mode, presetId, {
     useJetbrainsIcons: hasJetbrainsIcons,
-    platform: process.platform
+    platform: process.platform,
+    managedExternalImports,
+    existingExternalImports
   });
 
   await applyGlobalSettings(settings);
@@ -159,7 +187,7 @@ async function runApplySetup(context: vscode.ExtensionContext): Promise<void> {
       ? 'fully restart VS Code (Cmd+Q)'
       : 'fully close and reopen VS Code';
     const action = await vscode.window.showInformationMessage(
-      `IntelliJ Glass Islands applied! Run "Custom UI Style: Reload" and ${restartHint} so the OS glass effect takes effect.`,
+      `IntelliJ Glass Islands applied! Run "Custom UI Style: Reload" and ${restartHint} so the OS glass effect and UI scripts take effect.`,
       'Run Custom UI Style: Reload',
       'Done'
     );
@@ -194,10 +222,18 @@ async function runTuneTransparency(context: vscode.ExtensionContext): Promise<vo
   }
 
   await saveBackupIfMissing(context);
+  const managedExternalImports = await syncCustomUiAssetsToGlobalStorage(context);
+  const existingExternalImports = vscode.workspace
+    .getConfiguration()
+    .inspect('custom-ui-style.external.imports')?.globalValue;
   const electronConfig = buildElectronVibrancyConfig(process.platform);
   const stylesheet = buildGlassStylesheet(presetPick.id, 12, process.platform);
   await applyGlobalSettings({
     'custom-ui-style.electron': electronConfig,
+    'custom-ui-style.external.imports': mergeExternalImports(
+      existingExternalImports,
+      managedExternalImports
+    ),
     'custom-ui-style.stylesheet': stylesheet
   });
 
@@ -243,6 +279,9 @@ async function runResetSetup(context: vscode.ExtensionContext): Promise<void> {
 }
 
 export function activate(context: vscode.ExtensionContext): void {
+  // Keep globalStorage CSS/JS assets up to date across extension upgrades without blocking activation.
+  void syncCustomUiAssetsToGlobalStorage(context).catch(() => {});
+
   context.subscriptions.push(
     vscode.commands.registerCommand('intellijGlassIslands.applySetup', () =>
       runApplySetup(context)
@@ -255,6 +294,7 @@ export function activate(context: vscode.ExtensionContext): void {
     )
   );
   registerShowUsagesFeature(context);
+  registerRevertStagedFeature(context);
 }
 
 export function deactivate(): void {

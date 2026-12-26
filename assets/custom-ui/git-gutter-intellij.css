@@ -1,0 +1,44 @@
+/* IntelliJ Glass Islands — IntelliJ-style Git gutter indicator:
+   flush against code, continuous, rounded caps, widens on block hover (paired with git-gutter-hover.js). */
+
+.monaco-editor .margin-view-overlays > div > .dirty-diff-glyph {
+  left: auto !important;
+  right: 3px;
+  width: 4px !important;
+  margin-left: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Each modified/added line renders a rounded segment extending 2px above/below the row so
+   adjacent segments overlap seamlessly and rounded caps appear only at block start and end. */
+.monaco-editor .margin-view-overlays > div > :is(.dirty-diff-added, .dirty-diff-modified) {
+  border-left-color: transparent !important;
+}
+.monaco-editor .margin-view-overlays > div > :is(.dirty-diff-added, .dirty-diff-modified)::before {
+  left: auto !important;
+  right: 0;
+  top: -2px;
+  width: 4px !important;
+  height: calc(100% + 4px) !important;
+  border-radius: 2px;
+  transform: none !important;
+  transition: width 120ms ease-out, border-radius 120ms ease-out !important;
+}
+
+/* Staged and unstaged changes share the same solid color */
+.monaco-editor .margin-view-overlays > div > .dirty-diff-modified::before {
+  background: var(--vscode-editorGutter-modifiedBackground) !important;
+}
+.monaco-editor .margin-view-overlays > div > .dirty-diff-added::before {
+  background: var(--vscode-editorGutter-addedBackground) !important;
+}
+
+/* Block hover: widens leftward away from code */
+.monaco-editor .margin-view-overlays > div > :is(.dirty-diff-added, .dirty-diff-modified):is(:hover, .git-linie-hover)::before {
+  width: 6px !important;
+}
+
+/* Nudge folding chevrons slightly left so they do not overlap the gutter line */
+.monaco-editor .margin-view-overlays > div > [class*="codicon-folding-"] {
+  transform: translateX(-4px);
+}

@@ -278,6 +278,11 @@
       "name": "LaTeX Arguments",
       "scope": ["variable.parameter.function.latex", "entity.name.section.latex"],
       "settings": { "foreground": "#9a6700" }
+    },
+    {
+      "name": "TODO & FIXME Annotations",
+      "scope": ["keyword.todo.comment", "keyword.todo.markdown"],
+      "settings": { "foreground": "#d46211" }
     }
   ]
 }

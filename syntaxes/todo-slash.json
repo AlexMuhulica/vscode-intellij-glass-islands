@@ -1,0 +1,15 @@
+{
+  "scopeName": "todo.slash.injection",
+  "injectionSelector": "L:source.css.less - comment - string, L:source.json.comments - comment - string, L:source.rust - comment - string, L:source.dart - comment - string, L:source.groovy - comment - string, L:source.gradle-build - comment - string, L:source.fsharp - comment - string, L:meta.embedded.block.rust - comment - string, L:meta.embedded.block.dart - comment - string, L:meta.embedded.block.groovy - comment - string, L:meta.embedded.block.fsharp - comment - string, L:meta.embedded.block.jsonc - comment - string, L:meta.embedded.block.less - comment - string",
+  "patterns": [
+    {
+      "name": "comment.line.todo",
+      "match": "(?i)(?:^\\s+)?(?<!:)//.*?(\\b(?:todo|fixme)\\b.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.todo.comment"
+        }
+      }
+    }
+  ]
+}

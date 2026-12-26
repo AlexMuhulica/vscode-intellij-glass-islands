@@ -1,0 +1,84 @@
+/* IntelliJ Glass Islands — Secondary sidebar (Chat / Agent Sessions) glass surfaces & cards
+   for both Dark and Light themes. */
+
+.monaco-workbench .part.auxiliarybar {
+  --chat-card: rgba(22, 26, 33, 0.55);
+  --chat-card-border: rgba(171, 178, 191, 0.16);
+  --chat-accent: #4d78cc;
+  --vscode-interactive-result-editor-background-color: var(--chat-card) !important;
+}
+.monaco-workbench.vs .part.auxiliarybar {
+  --chat-card: rgba(255, 255, 255, 0.6);
+  --chat-card-border: rgba(0, 0, 0, 0.12);
+  --chat-accent: #3574f0;
+}
+
+/* Transparent glass containers: header, session list, chat transcript */
+.monaco-workbench .part.auxiliarybar :is(
+  .composite.title,
+  .pane-body,
+  .pane-header,
+  .monaco-list,
+  .monaco-list-rows,
+  .monaco-tree-sticky-container,
+  .agent-sessions-container,
+  .agent-sessions-viewer,
+  .interactive-session,
+  .interactive-item-container .header .monaco-toolbar
+) {
+  background-color: transparent !important;
+}
+
+/* Chat input box and notice above it as elevated rounded cards */
+.monaco-workbench .part.auxiliarybar .interactive-session :is(.chat-input-container, .chat-input-notice) {
+  background-color: var(--chat-card) !important;
+  border-color: var(--chat-card-border) !important;
+}
+.monaco-workbench .part.auxiliarybar .interactive-session .chat-input-container.focused {
+  border-color: var(--chat-accent) !important;
+}
+.monaco-workbench .part.auxiliarybar .interactive-input-editor :is(.monaco-editor, .monaco-editor-background, .margin) {
+  background-color: transparent !important;
+}
+.monaco-workbench .part.auxiliarybar .interactive-input-editor .current-line {
+  border: 0 !important;
+}
+.monaco-workbench .part.auxiliarybar .chat-submit-button:not(.disabled) > .action-label {
+  background-color: var(--chat-accent) !important;
+  color: #fff !important;
+}
+
+/* Code blocks, notifications, editing widgets, and todo lists inside chat */
+.monaco-workbench .part.auxiliarybar .interactive-session :is(
+  .interactive-result-code-block,
+  .chat-notification-widget,
+  .chat-editing-session-container,
+  .chat-todo-list-widget
+) {
+  background-color: var(--chat-card) !important;
+  border-color: var(--chat-card-border) !important;
+  border-radius: 8px;
+}
+.monaco-workbench .part.auxiliarybar .interactive-result-code-block :is(.monaco-editor, .monaco-editor-background, .margin) {
+  background-color: transparent !important;
+}
+.monaco-workbench .part.auxiliarybar .interactive-request .value .rendered-markdown {
+  border-radius: 10px;
+}
+.monaco-workbench .part.auxiliarybar .interactive-session .rendered-markdown :is(table, th, td) {
+  border-color: var(--chat-card-border) !important;
+}
+.monaco-workbench .part.auxiliarybar .interactive-session .rendered-markdown blockquote {
+  background-color: var(--chat-card) !important;
+  border-radius: 6px;
+}
+
+/* "New Session" secondary button above the session list */
+.monaco-workbench .part.auxiliarybar .agent-sessions-container .monaco-button.secondary {
+  background-color: var(--chat-card) !important;
+  border: 1px solid var(--chat-card-border) !important;
+  border-radius: 8px;
+}
+.monaco-workbench .part.auxiliarybar .agent-sessions-container .monaco-button.secondary:hover {
+  background-color: var(--vscode-list-hoverBackground) !important;
+}

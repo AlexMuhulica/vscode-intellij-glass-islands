@@ -1,0 +1,15 @@
+{
+  "scopeName": "todo.hash.injection",
+  "injectionSelector": "L:source.shell - comment - string, L:source.dockerfile - comment - string, L:source.cmake - comment - string, L:source.java-properties - comment - string, L:source.dotenv - comment - string, L:source.ignore - comment - string, L:source.pip-requirements - comment - string, L:source.qmldir - comment - string, L:meta.embedded.block.shellscript - comment - string, L:meta.embedded.block.dockerfile - comment - string",
+  "patterns": [
+    {
+      "name": "comment.line.todo",
+      "match": "(?i)(?:^|(?<=\\s)|\\s+)#(?!\\[).*?(\\b(?:todo|fixme)\\b.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.todo.comment"
+        }
+      }
+    }
+  ]
+}

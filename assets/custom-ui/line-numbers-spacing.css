@@ -1,0 +1,6 @@
+/* IntelliJ Glass Islands — Breathing room left of line numbers when glyph margin is off
+   (editor.glyphMargin: false), excluding diff editors. */
+
+.editor-instance .monaco-editor .margin-view-overlays .line-numbers[style*="left:0px"]:not(.monaco-diff-editor *) {
+  transform: translateX(6px);
+}
