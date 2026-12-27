@@ -73,6 +73,20 @@ describe('IntelliJ Glass Islands presets', () => {
     );
   });
 
+  it('keeps the bottom panel opaque in every preset, theme and platform', () => {
+    for (const platform of ['darwin', 'win32']) {
+      for (const preset of ['subtle', 'balanced', 'ultra'] as const) {
+        const css = buildGlassStylesheet(preset, 12, platform);
+        for (const theme of ['vs-dark', 'vs']) {
+          assert.equal(
+            css[`.monaco-workbench.${theme}.floating-panels .part.panel`]['background-color'],
+            'var(--vscode-panel-background, var(--vscode-editor-background)) !important'
+          );
+        }
+      }
+    }
+  });
+
   it('builds Windows 11 full-glass settings with Acrylic backdrop, no transparent:true, and frosted shell tint', () => {
     const electron = buildElectronVibrancyConfig('win32');
     assert.deepEqual(electron, {

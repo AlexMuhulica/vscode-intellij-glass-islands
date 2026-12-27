@@ -2,6 +2,18 @@
 
 All notable changes to **IntelliJ Glass Islands** will be documented in this file.
 
+## [0.4.1] - 2026-12-27
+
+### Changed
+- **Opaque Bottom Panel:** Problems, Output, Debug Console, Terminal, and Ports now use the theme's solid panel color instead of a faint translucent tint, so text is as readable as in the code editor (all transparency presets, Dark and Light).
+- **Readable Popups & Notifications:** Model/agent/permission pickers, context menus, tooltips, notifications, and VS Code's own dialogs are now 96% opaque. In a transparent window the backdrop blur cannot hide the text behind them. The Command Palette keeps its frosted glass.
+
+### Fixed
+- **Chat Messages Stay Transparent:** Hovering or clicking a chat message no longer paints an opaque dark box behind it.
+- **Readable Pinned Prompt:** Chat text now fades out underneath the prompt that stays pinned while scrolling long answers, instead of showing through it.
+
+> **Upgrading from 0.4.0:** Run `IntelliJ Glass Islands: Apply Setup (Islands + Glass)` once, then `Custom UI Style: Reload`, to pick up the new panel color and the pinned prompt script.
+
 ## [0.4.0] - 2026-12-27
 
 ### Added

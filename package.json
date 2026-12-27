@@ -2,7 +2,7 @@
   "name": "intellij-glass-islands",
   "displayName": "IntelliJ Glass Islands",
   "description": "IntelliJ-inspired rounded Islands UI, OS glass backdrop (macOS Vibrancy & Windows 11 Acrylic), Git VCS colors & gutter, Show usages popup, orange TODO/FIXME, and LaTeX-style Markdown Preview.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "publisher": "AlexanderMuhulica",
   "license": "MIT",
   "icon": "assets/icon.png",

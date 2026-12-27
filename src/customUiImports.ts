@@ -10,7 +10,8 @@ export const CUSTOM_UI_ASSET_FILES = [
   'git-diff-popup.css',
   'chat-sidebar.css',
   'git-gutter-hover.js',
-  'git-diff-popup.js'
+  'git-diff-popup.js',
+  'chat-sticky-prompt.js'
 ] as const;
 
 const LEGACY_LOCAL_IMPORT_SUFFIXES = [

@@ -29,6 +29,32 @@
   background-color: transparent !important;
 }
 
+/* Keep hovered, focused and selected messages transparent: VS Code paints them with the
+   opaque list background. Direct children only, so file lists inside messages keep their hover. */
+.monaco-workbench .part.auxiliarybar .interactive-list > .monaco-list > .monaco-scrollable-element > .monaco-list-rows > .monaco-list-row {
+  background-color: transparent !important;
+}
+
+/* The request pinned to the top while scrolling: no opaque box, neither at rest nor on hover.
+   chat-sticky-prompt.js fades the text out underneath it and then sets .glass-sticky-masked.
+   Until that script runs, a dense tint keeps the prompt readable. */
+@keyframes chat-sticky-prompt {
+  from { outline-color: transparent; }
+}
+.monaco-workbench .part.auxiliarybar .interactive-list > .monaco-list > .monaco-scrollable-element > .monaco-tree-sticky-container {
+  --vscode-chat-list-background: transparent;
+  animation: chat-sticky-prompt 1ms !important;
+}
+.monaco-workbench .part.auxiliarybar .interactive-list > .monaco-list > .monaco-scrollable-element > .monaco-tree-sticky-container:not(.glass-sticky-masked) {
+  background-color: color-mix(in srgb, var(--vscode-sideBar-background) 94%, transparent) !important;
+}
+.monaco-workbench .part.auxiliarybar .interactive-list > .monaco-list > .monaco-scrollable-element > .monaco-tree-sticky-container > .monaco-tree-sticky-row {
+  background-color: transparent !important;
+}
+.monaco-workbench .part.auxiliarybar .interactive-list > .monaco-list > .monaco-scrollable-element > .monaco-tree-sticky-container.glass-sticky-masked > .monaco-tree-sticky-container-shadow {
+  display: none !important;
+}
+
 /* Chat input box and notice above it as elevated rounded cards */
 .monaco-workbench .part.auxiliarybar .interactive-session :is(.chat-input-container, .chat-input-notice) {
   background-color: var(--chat-card) !important;
@@ -81,4 +107,15 @@
 }
 .monaco-workbench .part.auxiliarybar .agent-sessions-container .monaco-button.secondary:hover {
   background-color: var(--vscode-list-hoverBackground) !important;
+}
+
+/* Small popups (model picker, agent/permission menus, context menus, tooltips), notifications and
+   dialogs are nearly opaque.
+   In a transparent window their backdrop blur cannot hide the text behind them, so the low
+   "workbench.modernUIFrostedGlassOpacity" made them unreadable. The command palette keeps it. */
+.monaco-workbench.modern-ui-frosted-glass:not(.hc-black):not(.hc-light) {
+  --modern-ui-glass-menu-background: color-mix(in srgb, var(--vscode-quickInput-background) 96%, transparent) !important;
+  --modern-ui-glass-hover-background: color-mix(in srgb, var(--vscode-quickInput-background) 96%, transparent) !important;
+  --modern-ui-glass-notifications-background: color-mix(in srgb, var(--vscode-notifications-background) 96%, transparent) !important;
+  --modern-ui-glass-dialog-background: color-mix(in srgb, var(--vscode-editorWidget-background) 96%, transparent) !important;
 }

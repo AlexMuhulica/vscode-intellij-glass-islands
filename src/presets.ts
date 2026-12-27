@@ -9,12 +9,10 @@ import {
 
 export interface TransparencyLevels {
   darkShellAlpha: number;
-  darkPanelAlpha: number;
   darkEditorAlpha: number;
   darkSidebarStickyAlpha: number;
   darkEditorStickyAlpha: number;
   lightShellAlpha: number;
-  lightPanelAlpha: number;
   lightEditorAlpha: number;
   lightSidebarStickyAlpha: number;
   lightEditorStickyAlpha: number;
@@ -53,24 +51,20 @@ export const TRANSPARENCY_PRESETS: Record<TransparencyPresetId, TransparencyPres
     description: 'Higher contrast cards with gentle OS glass backdrop',
     darwin: {
       darkShellAlpha: 0,
-      darkPanelAlpha: 0.36,
       darkEditorAlpha: 0.56,
       darkSidebarStickyAlpha: 0.65,
       darkEditorStickyAlpha: 0.80,
       lightShellAlpha: 0,
-      lightPanelAlpha: 0.36,
       lightEditorAlpha: 0.52,
       lightSidebarStickyAlpha: 0.64,
       lightEditorStickyAlpha: 0.78
     },
     win32: {
       darkShellAlpha: 0.78,
-      darkPanelAlpha: 0.55,
       darkEditorAlpha: 0.72,
       darkSidebarStickyAlpha: 0.88,
       darkEditorStickyAlpha: 0.92,
       lightShellAlpha: 0.80,
-      lightPanelAlpha: 0.65,
       lightEditorAlpha: 0.78,
       lightSidebarStickyAlpha: 0.90,
       lightEditorStickyAlpha: 0.94
@@ -82,24 +76,20 @@ export const TRANSPARENCY_PRESETS: Record<TransparencyPresetId, TransparencyPres
     description: 'Seamless frosted sidebar with crisp readable editor card',
     darwin: {
       darkShellAlpha: 0,
-      darkPanelAlpha: 0.18,
       darkEditorAlpha: 0.28,
       darkSidebarStickyAlpha: 0.45,
       darkEditorStickyAlpha: 0.58,
       lightShellAlpha: 0,
-      lightPanelAlpha: 0.22,
       lightEditorAlpha: 0.34,
       lightSidebarStickyAlpha: 0.48,
       lightEditorStickyAlpha: 0.62
     },
     win32: {
       darkShellAlpha: 0.62,
-      darkPanelAlpha: 0.45,
       darkEditorAlpha: 0.60,
       darkSidebarStickyAlpha: 0.80,
       darkEditorStickyAlpha: 0.88,
       lightShellAlpha: 0.65,
-      lightPanelAlpha: 0.52,
       lightEditorAlpha: 0.68,
       lightSidebarStickyAlpha: 0.82,
       lightEditorStickyAlpha: 0.88
@@ -111,24 +101,20 @@ export const TRANSPARENCY_PRESETS: Record<TransparencyPresetId, TransparencyPres
     description: 'Maximum OS glass vibrancy across all surfaces',
     darwin: {
       darkShellAlpha: 0,
-      darkPanelAlpha: 0.10,
       darkEditorAlpha: 0.18,
       darkSidebarStickyAlpha: 0.35,
       darkEditorStickyAlpha: 0.48,
       lightShellAlpha: 0,
-      lightPanelAlpha: 0.12,
       lightEditorAlpha: 0.20,
       lightSidebarStickyAlpha: 0.38,
       lightEditorStickyAlpha: 0.50
     },
     win32: {
       darkShellAlpha: 0.42,
-      darkPanelAlpha: 0.32,
       darkEditorAlpha: 0.48,
       darkSidebarStickyAlpha: 0.68,
       darkEditorStickyAlpha: 0.78,
       lightShellAlpha: 0.48,
-      lightPanelAlpha: 0.38,
       lightEditorAlpha: 0.54,
       lightSidebarStickyAlpha: 0.72,
       lightEditorStickyAlpha: 0.80
@@ -139,6 +125,11 @@ export const TRANSPARENCY_PRESETS: Record<TransparencyPresetId, TransparencyPres
 function shellBackground(rgb: string, alpha: number): string {
   return alpha <= 0 ? 'transparent !important' : `rgba(${rgb}, ${alpha}) !important`;
 }
+
+// The bottom panel is opaque like the code editor. It uses the theme's own panel color because
+// the terminal and debug console paint themselves with it; any tint would show as a faint box.
+const PANEL_BACKGROUND =
+  'var(--vscode-panel-background, var(--vscode-editor-background)) !important';
 
 export function buildGlassStylesheet(
   presetId: TransparencyPresetId = 'balanced',
@@ -178,7 +169,7 @@ export function buildGlassStylesheet(
       'background-color': `rgba(24, 28, 36, ${levels.darkSidebarStickyAlpha}) !important`
     },
     '.monaco-workbench.vs-dark.floating-panels .part.panel': {
-      'background-color': `rgba(28, 32, 40, ${levels.darkPanelAlpha}) !important`
+      'background-color': PANEL_BACKGROUND
     },
     '.monaco-workbench.vs-dark.floating-panels .part.editor:not(.modal-editor-part) > .content': {
       'background-color': `rgba(22, 26, 33, ${levels.darkEditorAlpha}) !important`
@@ -197,7 +188,7 @@ export function buildGlassStylesheet(
       'background-color': `rgba(250, 251, 253, ${levels.lightSidebarStickyAlpha}) !important`
     },
     '.monaco-workbench.vs.floating-panels .part.panel': {
-      'background-color': `rgba(255, 255, 255, ${levels.lightPanelAlpha}) !important`
+      'background-color': PANEL_BACKGROUND
     },
     '.monaco-workbench.vs.floating-panels .part.editor:not(.modal-editor-part) > .content': {
       'background-color': `rgba(255, 255, 255, ${levels.lightEditorAlpha}) !important`

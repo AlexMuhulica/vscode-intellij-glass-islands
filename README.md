@@ -26,6 +26,9 @@ An IntelliJ-inspired **rounded Islands UI**, **macOS Liquid Glass vibrancy**, **
   - **IntelliJ Git Workflow:** Automatically enables `git.enableSmartCommit` (tracked files only), separates untracked files (`git.untrackedChanges: "separate"`), styles the editor Git gutter as a rounded `4px` IntelliJ bar (`6px` on contiguous block hover), turns the inline diff peek into a compact rounded card with 2-line context, and adds a **Revert Change** button for already-staged hunks.
 - **Secondary Sidebar (Chat / Agent Sessions) Glass:**
   - Extends seamless frosted glass and elevated rounded input/code-block cards to the right Chat & Sessions sidebar in both Dark and Light modes.
+  - Messages stay transparent on hover and focus, and chat text fades out softly underneath the prompt pinned to the top.
+- **Readable Where It Matters:**
+  - The bottom panel (Problems, Output, Debug Console, Terminal, Ports) is fully opaque, and small popups, menus, tooltips, and notifications are nearly opaque.
 - **Cleaner Explorer & Editor Ergonomics:**
   - `18px` tree indentation (up from VS Code's cramped `8px` default) + always-visible indent guides + Sticky Scroll
   - Top Activity Bar so the Explorer island gets four clean rounded corners
@@ -121,7 +124,7 @@ npm run package
 Install the generated `.vsix` locally:
 
 ```bash
-code --install-extension intellij-glass-islands-0.4.0.vsix
+code --install-extension intellij-glass-islands-0.4.1.vsix
 ```
 
 ---
